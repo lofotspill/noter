@@ -1,4 +1,4 @@
-/* Leksjon 11 – Punktert note og bindebue */
+/* Leksjon 11, Punktert note og bindebue */
 Leksjoner.registrer({
   nr: 11, del: 2,
   tittel: 'Punktert note og bindebue',
@@ -17,7 +17,7 @@ Leksjoner.registrer({
           html:
             '<p>En liten prikk rett etter notehodet kalles et <span class="begrep">punkt</span>. Det gjør tonen <b>halvparten så lang til</b>.</p>' +
             '<ul><li><b>Punktert halvnote</b>: 2 + 1 = <b>3 slag</b>.</li><li><b>Punktert kvartnote</b>: 1 + ½ = <b>1½ slag</b>. Ofte etterfulgt av en åttedelsnote.</li></ul>' +
-            '<p>Punktert halvnote er vanlig i 3/4 – den fyller en hel takt alene.</p>',
+            '<p>Punktert halvnote er vanlig i 3/4, den fyller en hel takt alene.</p>',
           visuelle: [{ type: 'flere', liste: [
             { type: 'rytme', tittel: 'Punktert halvnote (3 slag) i 3/4', elementer: R('h. | q q q'), takt: [3, 4], tell: true, bredde: 380 },
             { type: 'rytme', tittel: 'Punktert kvart + åttedel (2 slag)', elementer: R('q. e h'), takt: [4, 4], tell: true, bredde: 380 }
@@ -26,10 +26,10 @@ Leksjoner.registrer({
         {
           type: 'info', tittel: 'Bindebuen',
           html:
-            '<p>En bue mellom to noter på <b>samme tonehøyde</b> kalles en <span class="begrep">bindebue</span>. Den sier: «<i>spill den første tonen, og hold den gjennom den neste – ikke begynn på nytt</i>». Lengdene legges sammen.</p>' +
+            '<p>En bue mellom to noter på <b>samme tonehøyde</b> kalles en <span class="begrep">bindebue</span>. Den sier: «<i>spill den første tonen, og hold den gjennom den neste, ikke begynn på nytt</i>». Lengdene legges sammen.</p>' +
             '<p>Bindebuen brukes særlig for å lage lengder som ikke går an å skrive med én note, eller for å holde en tone <b>over taktstreken</b>.</p>',
           visuelle: [{ type: 'rytme', elementer: R('q q h~ | h q q'), takt: [4, 4], tell: true, bredde: 560 }],
-          etter: '<div class="merk">Her er halvnoten på slag 3–4 bundet til halvnoten i neste takt: <b>2 + 2 = 4 slag</b> med én tone. Du blåser bare én gang.</div>'
+          etter: '<div class="merk">Her er halvnoten på slag 3 til 4 bundet til halvnoten i neste takt: <b>2 + 2 = 4 slag</b> med én tone. Du blåser bare én gang.</div>'
         },
         {
           type: 'eksempel', tittel: 'Slik leser du punkt og binding',
@@ -38,7 +38,7 @@ Leksjoner.registrer({
               visuell: { type: 'rytme', elementer: R('q. e h'), takt: [4, 4], spill: false, bredde: 380 } },
             { tekst: '<p>Punktert kvartnote = 1½ slag. Åttedelsnoten = ½ slag. Til sammen 2 slag, og halvnoten tar de siste to: <b>1½ + ½ + 2 = 4</b>.</p>',
               visuell: { type: 'rytme', elementer: R('q. e h'), takt: [4, 4], tell: true, bredde: 380 } },
-            { tekst: '<p>Du teller «<b>1</b> – 2 – <b>og</b>»: første tone varer fra 1 til midt mellom 2 og 3, åttedelen begynner der, og halvnoten begynner på slag 3.</p>',
+            { tekst: '<p>Du teller «<b>1</b>, 2, <b>og</b>»: første tone varer fra 1 til midt mellom 2 og 3, åttedelen begynner der, og halvnoten begynner på slag 3.</p>',
               visuell: { type: 'rytme', elementer: R('q. e h'), takt: [4, 4], tell: true, bredde: 380 } },
             { tekst: '<p>Med en bindebue: kvartnote bundet til kvartnote = 1 + 1 = <b>2 slag</b>, én lang tone. Bare den første trykkes (eller blåses).</p>',
               visuell: { type: 'rytme', elementer: [{ v: 'q', bind: true, tilstand: 'hl' }, { v: 'q', tilstand: 'hl' }, { v: 'h' }], takt: [4, 4], tell: true, bredde: 380 } }

@@ -1,8 +1,8 @@
-/* Leksjon 5 – Fra ventiltall til noter */
+/* Leksjon 5, Fra ventiltall til noter */
 Leksjoner.registrer({
   nr: 5, del: 1,
   tittel: 'Fra ventiltall til noter',
-  kort: 'Du kan allerede lese ventiltall – nå kobler vi dem til notene',
+  kort: 'Du kan allerede lese ventiltall, nå kobler vi dem til notene',
   min: 14,
 
   bygg: function (c) {
@@ -45,13 +45,13 @@ Leksjoner.registrer({
           type: 'info', tittel: 'Hva noter sier som tall ikke sier',
           html:
             '<p>Tallene forteller ikke hele historien. En note forteller tre ting:</p>' +
-            '<ol><li><b>Hvilke ventiler</b> – det kan du fra før.</li><li><b>Hvor høy</b> tonen er – tallene sier ingenting om det.</li><li><b>Hvor lenge</b> tonen varer – det tar vi i del 2.</li></ol>' +
+            '<ol><li><b>Hvilke ventiler</b>, det kan du fra før.</li><li><b>Hvor høy</b> tonen er, tallene sier ingenting om det.</li><li><b>Hvor lenge</b> tonen varer, det tar vi i del 2.</li></ol>' +
             '<p>Punkt 2 er viktig: på en baryton har <i>flere ulike toner samme grep</i>. Det er leppespenning og luft som avgjør hvilken som kommer ut. Tallet «' + sammeGrep + '» kan altså bety flere forskjellige toner. Under ser du ' + samme.length + ' noter som alle spilles med grep ' + Ventil.tekstGrep(sammeGrep) + '. Notene viser hvilken du mener, ved hvor høyt oppe den står.</p>',
-          visuelle: [{ type: 'noter', noter: samme.map(function (p) { return { pos: p, label: Noter.bokstav(p, clef) + ' – ' + sammeGrep }; }), spill: true, bredde: 460, gap: 90, skala: 1.0, steg: 0.9 }],
+          visuelle: [{ type: 'noter', noter: samme.map(function (p) { return { pos: p, label: Noter.bokstav(p, clef) + ' = ' + sammeGrep }; }), spill: true, bredde: 460, gap: 90, skala: 1.0, steg: 0.9 }],
           etter: '<div class="merk rosa"><b>Prøv på instrumentet:</b> spill disse tonene etter hverandre med samme grep. Hør hvordan de blir høyere når du strammer leppene og bruker mer luft.</div>'
         },
         {
-          type: 'info', tittel: 'Tonene i systemet – med ventilgrep',
+          type: 'info', tittel: 'Tonene i systemet, med ventilgrep',
           html:
             '<p>Her er alle ni plassene i notesystemet, med navn og ventilgrep i din nøkkel (' + navn + '). Trykk «Spill av» og se på hvordan grepene bytter når tonene går opp.</p>' +
             '<p class="dempet">Du trenger ikke lære dette utenat nå. Du får tabellen igjen i øvelsene, og med øving går det av seg selv.</p>',
@@ -67,8 +67,8 @@ Leksjoner.registrer({
               visuell: { type: 'noter', noter: [{ pos: ekspos, label: eksB, tilstand: 'hl' }], bredde: 260 } },
             { tekst: '<p><b>2. Se hvilket grep ' + eksB + ' har.</b> På barytonen spilles ' + eksB + ' med grep <b>' + eksG + '</b>.</p>',
               visuell: { type: 'flere', liste: [{ type: 'noter', noter: [{ pos: ekspos, label: eksB, tilstand: 'hl' }], bredde: 220 }, { type: 'ventil', grep: eksG }] } },
-            { tekst: '<p><b>3. Spill.</b> Trykk ventil ' + (eksG === '0' ? '– ingen' : eksG.split('').join(' og ')) + ', og blås. Hør på tonen: stemmer den med lyden her? Trykk «Spill av» for å sammenligne.</p>',
-              visuell: { type: 'noter', noter: [{ pos: ekspos, label: eksB + ' – grep ' + eksG }], bredde: 300, spill: true } }
+            { tekst: '<p><b>3. Spill.</b> Trykk ventil ' + (eksG === '0' ? ', ingen' : eksG.split('').join(' og ')) + ', og blås. Hør på tonen: stemmer den med lyden her? Trykk «Spill av» for å sammenligne.</p>',
+              visuell: { type: 'noter', noter: [{ pos: ekspos, label: eksB + ': grep ' + eksG }], bredde: 300, spill: true } }
           ]
         },
         {
@@ -78,7 +78,7 @@ Leksjoner.registrer({
         },
         {
           type: 'ovelse', modus: 'selvstendig', tittel: 'Note → ventilgrep: alene',
-          intro: '<p>Uten hint. Du har ikke tabellen foran deg lenger – bruk det du har lært.</p>',
+          intro: '<p>Uten hint. Du har ikke tabellen foran deg lenger, bruk det du har lært.</p>',
           oppgaver: Oppgaver.blande([].concat(G.noteGrep(5, clef, 0, 8), G.grepNote(2, clef, 0, 8), G.sammeGrep(2, clef, 0, 8), G.navn(2, clef, 0, 8)))
         },
         {

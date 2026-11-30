@@ -1,8 +1,8 @@
-/* Leksjon 8 – Noteverdier */
+/* Leksjon 8, Noteverdier */
 Leksjoner.registrer({
   nr: 8, del: 2,
   tittel: 'Noteverdier',
-  kort: 'Hel, halv, kvart og åttedels note – hvor lenge en tone varer',
+  kort: 'Hel, halv, kvart og åttedels note, hvor lenge en tone varer',
   min: 12,
 
   bygg: function (c) {
@@ -23,7 +23,7 @@ Leksjoner.registrer({
         {
           type: 'info', tittel: 'Å telle noter',
           html:
-            '<p>Når du leser rytme, teller du slagene høyt eller i hodet. Under hver note står hvilket slag den begynner på. En halvnote varer to slag – du teller «1 – 2» mens du holder tonen.</p>' +
+            '<p>Når du leser rytme, teller du slagene høyt eller i hodet. Under hver note står hvilket slag den begynner på. En halvnote varer to slag, du teller «1, 2» mens du holder tonen.</p>' +
             '<p>Åttedelsnoter deler slaget i to og telles «<b>1</b> og <b>2</b> og …». Tallet er på slaget, «og» er midt mellom.</p>',
           visuelle: [{ type: 'flere', liste: [
             { type: 'rytme', tittel: 'Kvart og halv', elementer: R('q q h'), takt: [4, 4], tell: true, bredde: 480 },
@@ -35,9 +35,9 @@ Leksjoner.registrer({
           trinn: [
             { tekst: '<p>Vi skal klappe denne rytmen. Først: hva slags noter er det?</p>',
               visuell: { type: 'rytme', elementer: R('q q h w'), takt: [4, 4], spill: false, bredde: 480 } },
-            { tekst: '<p>Kvartnote, kvartnote og halvnote – de tre fyller sammen <b>4 slag</b>. Det er en hel takt.</p>',
+            { tekst: '<p>Kvartnote, kvartnote og halvnote, de tre fyller sammen <b>4 slag</b>. Det er en hel takt.</p>',
               visuell: { type: 'rytme', elementer: R('q q h'), takt: [4, 4], tell: true, spill: false, bredde: 480 } },
-            { tekst: '<p>Du teller: <b>1</b> (kvart), <b>2</b> (kvart), <b>3 – 4</b> (halvnoten varer to slag). Spill av for å høre rytmen med puls.</p>',
+            { tekst: '<p>Du teller: <b>1</b> (kvart), <b>2</b> (kvart), <b>3, 4</b> (halvnoten varer to slag). Spill av for å høre rytmen med puls.</p>',
               visuell: { type: 'rytme', elementer: R('q q h'), takt: [4, 4], tell: true, bredde: 480 } },
             { tekst: '<p>I neste takt står en helnote. Den begynner på slag 1 og holdes i alle 4 slag.</p>',
               visuell: { type: 'rytme', elementer: R('q q h w'), takt: [4, 4], tell: true, bredde: 480 } }
@@ -70,7 +70,7 @@ Leksjoner.registrer({
     return '<ul>' +
       '<li><b>Helnote</b> = 4 slag, <b>halvnote</b> = 2 slag, <b>kvartnote</b> = 1 slag, <b>åttedelsnote</b> = ½ slag.</li>' +
       '<li>Åpent hode uten hals = hel. Åpent hode med hals = halv. Fylt hode med hals = kvart. Med flagg eller bjelke = åttedel.</li>' +
-      '<li>Hver verdi er <b>halvparten</b> av den før: 4 – 2 – 1 – ½.</li>' +
+      '<li>Hver verdi er <b>halvparten</b> av den før: 4, 2, 1, ½.</li>' +
       '<li>Åttedeler telles «1 og 2 og …».</li>' +
       '</ul>';
   },

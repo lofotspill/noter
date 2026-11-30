@@ -1,8 +1,8 @@
-/* Leksjon 3 – Nøkkelen */
+/* Leksjon 3, Nøkkelen */
 Leksjoner.registrer({
   nr: 3, del: 1,
   tittel: 'Nøkkelen',
-  kort: 'Tegnet først på linjene – og hvorfor du ikke kan lese noter uten det',
+  kort: 'Tegnet først på linjene, og hvorfor du ikke kan lese noter uten det',
   min: 10,
 
   bygg: function (c) {
@@ -45,7 +45,7 @@ Leksjoner.registrer({
       return {
         type: 'valg', spm: 'Hvilken linje markerer <b>' + Noter.nokkelNavn(k) + 'en</b>?',
         valg: alle, riktig: p / 2, bland: false,
-        hint: k === 'G' ? 'Krøllen sirkler rundt linja – tell nedenfra.' : 'De to prikkene ligger på hver side av linja – tell nedenfra.',
+        hint: k === 'G' ? 'Krøllen sirkler rundt linja, tell nedenfra.' : 'De to prikkene ligger på hver side av linja, tell nedenfra.',
         forklaring: Noter.nokkelNavn(k) + ' markerer ' + Noter.posNavn(p) + ' (tonen ' + Noter.referanseBokstav(k) + ').'
       };
     }
@@ -69,7 +69,7 @@ Leksjoner.registrer({
     function sammePlass() {
       return {
         type: 'valg', spm: 'En note står på 3. linje. Er det alltid den samme tonen?',
-        valg: ['Ja, 3. linje er alltid H', 'Nei – det avhenger av nøkkelen'], riktig: 1, bland: false,
+        valg: ['Ja, 3. linje er alltid H', 'Nei, det avhenger av nøkkelen'], riktig: 1, bland: false,
         forklaring: 'Plasseringen betyr ulike toner i G-nøkkel og F-nøkkel. Se alltid på nøkkelen først.'
       };
     }
@@ -79,7 +79,7 @@ Leksjoner.registrer({
         {
           type: 'info', tittel: 'Hvorfor trenger vi en nøkkel?',
           html:
-            '<p>Linjene i notesystemet forteller bare om <i>høyere</i> og <i>lavere</i>. For å vite <b>hvilke toner</b> det er, trenger vi et fastpunkt – og det gir <span class="begrep">nøkkelen</span>, tegnet helt til venstre på hver linje.</p>' +
+            '<p>Linjene i notesystemet forteller bare om <i>høyere</i> og <i>lavere</i>. For å vite <b>hvilke toner</b> det er, trenger vi et fastpunkt, og det gir <span class="begrep">nøkkelen</span>, tegnet helt til venstre på hver linje.</p>' +
             '<p>Nøkkelen sier: «<i>denne linjen heter G</i>» (eller F). Når du vet navnet på én linje, finner du resten ved å telle. Uten nøkkel kan ikke notene leses.</p>' +
             '<p>Tenk på det som et kart: nøkkelen er «du er her»-merket. Resten av kartet finner du ved å gå ut fra det.</p>' +
             '<p>Under ser du din nøkkel (<b>' + navn + '</b>). Den rosa linjen er linja nøkkelen markerer.</p>',
@@ -88,7 +88,7 @@ Leksjoner.registrer({
         {
           type: 'info', tittel: 'To nøkler',
           html:
-            '<p>Det finnes to nøkler du kan møte som baryton-spiller. Begge er egentlig en pyntet bokstav – nøkkelen <i>er</i> bokstaven den navngir:</p>' +
+            '<p>Det finnes to nøkler du kan møte som baryton-spiller. Begge er egentlig en pyntet bokstav, nøkkelen <i>er</i> bokstaven den navngir:</p>' +
             '<ul><li><b>G-nøkkelen</b> (også kalt diskantnøkkel): krøllen sirkler rundt <b>2. linje</b>. Linja heter <b>G</b>.</li>' +
             '<li><b>F-nøkkelen</b> (også kalt bassnøkkel): de to prikkene ligger på hver side av <b>4. linje</b>. Linja heter <b>F</b>.</li></ul>',
           visuelle: [{ type: 'flere', liste: [
@@ -96,7 +96,7 @@ Leksjoner.registrer({
             { type: 'noter', tittel: 'F-nøkkel', nokkel: 'F', noter: [], markerLinjer: [{ pos: 6, tekst: 'F', farge: '#e0708f' }], bredde: 280 }
           ] }],
           etter:
-            '<div class="merk rosa"><b>Finn nøkkelen i din egen notebok:</b> åpne heftet fra korpset og se på første linje. Står det en krøll (G-nøkkel) eller en 9-er med to prikker (F-nøkkel)? Mange korps skriver baryton i <b>G-nøkkel</b>, andre i <b>F-nøkkel</b>. Du har valgt <b>' + navn + '</b>. Stemmer det ikke med heftet ditt, bytter du under Innstillinger – da endrer alt i spillet seg.</div>'
+            '<div class="merk rosa"><b>Finn nøkkelen i din egen notebok:</b> åpne heftet fra korpset og se på første linje. Står det en krøll (G-nøkkel) eller en 9-er med to prikker (F-nøkkel)? Mange korps skriver baryton i <b>G-nøkkel</b>, andre i <b>F-nøkkel</b>. Du har valgt <b>' + navn + '</b>. Stemmer det ikke med heftet ditt, bytter du under Innstillinger, da endrer alt i spillet seg.</div>'
         },
         {
           type: 'info', tittel: 'Samme plass, ulik tone',
@@ -106,7 +106,7 @@ Leksjoner.registrer({
             { type: 'noter', tittel: 'G-nøkkel', nokkel: 'G', noter: [{ pos: 4, label: 'H' }], bredde: 280 },
             { type: 'noter', tittel: 'F-nøkkel', nokkel: 'F', noter: [{ pos: 4, label: 'D' }], bredde: 280 }
           ] }],
-          etter: '<p class="dempet">Du trenger bare å kunne <b>din egen</b> nøkkel godt. Men det er nyttig å vite at begge finnes – for eksempel når du ser i noter til andre instrumenter.</p>'
+          etter: '<p class="dempet">Du trenger bare å kunne <b>din egen</b> nøkkel godt. Men det er nyttig å vite at begge finnes, for eksempel når du ser i noter til andre instrumenter.</p>'
         },
         {
           type: 'eksempel', tittel: 'Finn fastpunktet',
@@ -115,7 +115,7 @@ Leksjoner.registrer({
               visuell: { type: 'noter', noter: [], bredde: 360 } },
             { tekst: '<p>' + refTekst + '. Den linja er tonen <b>' + refB + '</b>.</p>',
               visuell: { type: 'noter', noter: [], markerLinjer: [{ pos: ref, tekst: refB + '-linja', farge: '#e0708f' }], bredde: 360 } },
-            { tekst: '<p>En note som står på denne linja heter altså <b>' + refB + '</b>. Fra den kan du telle deg til resten – det gjør vi i leksjon 4.</p>',
+            { tekst: '<p>En note som står på denne linja heter altså <b>' + refB + '</b>. Fra den kan du telle deg til resten, det gjør vi i leksjon 4.</p>',
               visuell: { type: 'noter', noter: [{ pos: ref, label: refB, tilstand: 'ok' }], bredde: 360, spill: true } }
           ]
         },
@@ -130,7 +130,7 @@ Leksjoner.registrer({
         },
         {
           type: 'ovelse', modus: 'selvstendig', tittel: 'Alene nå',
-          intro: '<p>Uten hint. Se på nøkkelen først – hver gang.</p>',
+          intro: '<p>Uten hint. Se på nøkkelen først, hver gang.</p>',
           oppgaver: blandet([[hvilkenNokkel(), hvilkenTone(), hvilkenLinje(), trykkLinja(), trykkLinja(), sammePlass()]])
         },
         {

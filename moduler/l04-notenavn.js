@@ -1,8 +1,8 @@
-/* Leksjon 4 – Notenavn */
+/* Leksjon 4, Notenavn */
 Leksjoner.registrer({
   nr: 4, del: 1,
   tittel: 'Notenavn',
-  kort: 'C D E F G A H – og hvordan du leser navnet på en note',
+  kort: 'C D E F G A H, og hvordan du leser navnet på en note',
   min: 12,
 
   bygg: function (c) {
@@ -16,7 +16,7 @@ Leksjoner.registrer({
     const alle = [];
     for (let p = 0; p <= 8; p++) alle.push({ pos: p, label: Noter.bokstav(p, c.clef) });
 
-    // rekke C–C i din nøkkel (til tonetrappen) og to C-er med en oktav imellom
+    // rekke C,C i din nøkkel (til tonetrappen) og to C-er med en oktav imellom
     const baseOkt = c.clef === 'G' ? 4 : 3;
     const rekkeMidi = ['C', 'D', 'E', 'F', 'G', 'A', 'H', 'C'].map(function (l, i) { return Noter.midi({ l: l, o: i === 7 ? baseOkt + 1 : baseOkt }); });
     const cLav = Noter.toneTilPos('C', baseOkt, c.clef);
@@ -28,12 +28,12 @@ Leksjoner.registrer({
     for (let p = lo; p <= hi; p++) naboer.push({ pos: p, label: Noter.bokstav(p, c.clef), tilstand: p === ref ? 'ok' : 'normal' });
 
     const huskeregel = c.clef === 'G'
-      ? '<p><b>Linjene</b> (nedenfra): <b>E – G – H – D – F</b>. Forslag til huskesetning: «<i>Ei Gammel Havørn Dykker Fort</i>».</p>' +
-        '<p><b>Mellomrommene</b> (nedenfra): <b>F – A – C – E</b> – det blir ordet «face».</p>'
-      : '<p><b>Linjene</b> (nedenfra): <b>G – H – D – F – A</b>. Forslag til huskesetning: «<i>Gamle Havørner Dykker Fort Alltid</i>».</p>' +
-        '<p><b>Mellomrommene</b> (nedenfra): <b>A – C – E – G</b>. Forslag: «<i>Alle Caféer Er Gode</i>».</p>';
+      ? '<p><b>Linjene</b> (nedenfra): <b>E, G, H, D, F</b>. Forslag til huskesetning: «<i>Ei Gammel Havørn Dykker Fort</i>».</p>' +
+        '<p><b>Mellomrommene</b> (nedenfra): <b>F, A, C, E</b>, det blir ordet «face».</p>'
+      : '<p><b>Linjene</b> (nedenfra): <b>G, H, D, F, A</b>. Forslag til huskesetning: «<i>Gamle Havørner Dykker Fort Alltid</i>».</p>' +
+        '<p><b>Mellomrommene</b> (nedenfra): <b>A, C, E, G</b>. Forslag: «<i>Alle Caféer Er Gode</i>».</p>';
 
-    // eksempel: finn C i din nøkkel – telle fra fastpunktet
+    // eksempel: finn C i din nøkkel, telle fra fastpunktet
     const mal = c.clef === 'G' ? ref + 3 : ref - 3;
     const retn = mal > ref ? 1 : -1;
     const veien = [];
@@ -45,16 +45,16 @@ Leksjoner.registrer({
         {
           type: 'info', tittel: 'De sju tonenavnene',
           html:
-            '<p>Det finnes sju tonenavn: <b>C D E F G A H</b>. Etter H begynner rekken på nytt med C, én <span class="begrep">oktav</span> høyere (åtte trinn opp). Alle toner du spiller har ett av disse navnene – noen får i tillegg et fortegn, men det tar vi i del 3.</p>' +
-            '<p>Trykk på trinnene og hør hvordan tonene stiger, og se at rekken stopper på C igjen – med samme navn, men høyere.</p>',
+            '<p>Det finnes sju tonenavn: <b>C D E F G A H</b>. Etter H begynner rekken på nytt med C, én <span class="begrep">oktav</span> høyere (åtte trinn opp). Alle toner du spiller har ett av disse navnene, noen får i tillegg et fortegn, men det tar vi i del 3.</p>' +
+            '<p>Trykk på trinnene og hør hvordan tonene stiger, og se at rekken stopper på C igjen, med samme navn, men høyere.</p>',
           visuelle: [{ type: 'trapp', toner: rekkeMidi, etiketter: ['C', 'D', 'E', 'F', 'G', 'A', 'H', 'C'], hoydesteg: 12 }],
           etter: '<div class="merk rosa"><b>Obs: H, ikke B.</b> På norsk heter tonen som på engelsk heter «B», <b>H</b>. Vi har også en tone som heter B, men den er en <i>annen</i> tone (H senket en halv tone). Den kommer i del 3.</div>'
         },
         {
           type: 'info', tittel: 'Oktaver: samme navn, høyere tone',
           html:
-            '<p>Når rekken starter på nytt, har tonen <b>samme navn</b> – men klinger en <span class="begrep">oktav</span> høyere. Du hører at de er «samme tone» i to høyder. I notesystemet er det åtte trinn mellom dem. Under ser du to C-er med en oktav imellom. Trykk «Spill av».</p>' +
-            '<p>På messinginstrumenter som barytonen kan flere toner med samme navn og ulik høyde ofte spilles med <b>samme ventilgrep</b> – det er leppespenning og luft som avgjør hvilken som kommer ut. Det ser du tydelig i leksjon 5, der vi kobler notene til ventiltallene dine.</p>',
+            '<p>Når rekken starter på nytt, har tonen <b>samme navn</b>, men klinger en <span class="begrep">oktav</span> høyere. Du hører at de er «samme tone» i to høyder. I notesystemet er det åtte trinn mellom dem. Under ser du to C-er med en oktav imellom. Trykk «Spill av».</p>' +
+            '<p>På messinginstrumenter som barytonen kan flere toner med samme navn og ulik høyde ofte spilles med <b>samme ventilgrep</b>, det er leppespenning og luft som avgjør hvilken som kommer ut. Det ser du tydelig i leksjon 5, der vi kobler notene til ventiltallene dine.</p>',
           visuelle: [{ type: 'noter', noter: [{ pos: cLav, label: 'C' }, { pos: cHoy, label: 'C' }], spill: true, bredde: 340, steg: 0.9 }]
         },
         {
@@ -74,7 +74,7 @@ Leksjoner.registrer({
               visuell: { type: 'noter', noter: [{ pos: mal }], markerLinjer: [{ pos: ref, tekst: refB, farge: '#e0708f' }], bredde: 300 } },
             { tekst: '<p><b>2. Tell ' + (retn > 0 ? 'oppover' : 'nedover') + ' i alfabetet</b>, ett trinn for hver linje og hvert mellomrom, til du er framme: <b>' + veiTekst + '</b>.</p>',
               visuell: { type: 'noter', noter: veien, bredde: 150 + veien.length * 70, spill: true } },
-            { tekst: '<p><b>3. Svaret:</b> noten heter <b>' + Noter.bokstav(mal, c.clef) + '</b>. Etter litt trening trenger du ikke telle lenger – du gjenkjenner plassene, som ord du leser uten å stave.</p>',
+            { tekst: '<p><b>3. Svaret:</b> noten heter <b>' + Noter.bokstav(mal, c.clef) + '</b>. Etter litt trening trenger du ikke telle lenger, du gjenkjenner plassene, som ord du leser uten å stave.</p>',
               visuell: { type: 'noter', noter: [{ pos: mal, label: Noter.bokstav(mal, c.clef), tilstand: 'ok' }], bredde: 300, spill: true } }
           ]
         },
@@ -88,7 +88,7 @@ Leksjoner.registrer({
           html:
             '<p>Nå legger vi til resten. Samme regel hele veien: ett trinn videre i rekken for hver plass. Under ser du alle ni plassene med navn i din nøkkel (' + navn + ').</p>',
           visuelle: [{ type: 'noter', noter: alle, spill: true, bredde: 640, gap: 58, skala: 1.0, steg: 0.5 }],
-          etter: '<div class="merk">' + huskeregel + '<p class="dempet">Lag gjerne din egen huskesetning – den du lager selv, sitter best.</p></div>'
+          etter: '<div class="merk">' + huskeregel + '<p class="dempet">Lag gjerne din egen huskesetning, den du lager selv, sitter best.</p></div>'
         },
         {
           type: 'ovelse', modus: 'veiledet', tittel: 'Tonenavn: hele systemet',
@@ -97,7 +97,7 @@ Leksjoner.registrer({
         },
         {
           type: 'ovelse', modus: 'selvstendig', tittel: 'Tonenavn: alene',
-          intro: '<p>Uten hint. Tell fra fastpunktet om du må – det er helt lov.</p>',
+          intro: '<p>Uten hint. Tell fra fastpunktet om du må, det er helt lov.</p>',
           oppgaver: blandet([G.velgNavn(2, c.clef, 0, 8), G.navn(4, c.clef, 0, 8), G.plasser(3, c.clef, 0, 8)])
         },
         {
@@ -111,7 +111,7 @@ Leksjoner.registrer({
   teori: function (c) {
     const g = c.clef === 'G';
     return '<ul>' +
-      '<li>Sju tonenavn: <b>C D E F G A H</b> – deretter C igjen (en <b>oktav</b> høyere).</li>' +
+      '<li>Sju tonenavn: <b>C D E F G A H</b>, deretter C igjen (en <b>oktav</b> høyere).</li>' +
       '<li>På norsk heter tonen som på engelsk heter «B», <b>H</b>.</li>' +
       '<li>Samme navn en oktav høyere (åtte trinn) er «samme tone» i ny høyde.</li>' +
       '<li>I notesystemet: ett trinn i alfabetet for hver plass oppover (linje, mellomrom, linje …).</li>' +

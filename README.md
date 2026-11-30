@@ -2,12 +2,12 @@
 
 Et interaktivt læringsspill for deg som skal lære å lese noter fra grunnen av. Hver leksjon har forklaring, gjennomgått eksempel, veiledet øving, selvstendig øving og en liten test. Fremdriften lagres i nettleseren og kan i tillegg sendes til et Google Skjema.
 
-Dette er en ren statisk nettside – ingen byggesteg, ingen server, ingen avhengigheter.
+Dette er en ren statisk nettside, ingen byggesteg, ingen server, ingen avhengigheter.
 
 ## Status
 
-Ferdig så langt: Del 1 (leksjon 1–6: tonehøyde, notelinjer, nøkkelen, notenavn, ventiltall → noter, hjelpelinjer) og Del 2 (leksjon 7–12: rytme).
-Del 2–5 (rytme, fortegn, ventilgrep, korpsspråk og melodilesing) står på oversikten som «kommer snart» og bygges på samme motor.
+Ferdig så langt: Del 1 (leksjon 1 til 6: tonehøyde, notelinjer, nøkkelen, notenavn, ventiltall → noter, hjelpelinjer) og Del 2 (leksjon 7 til 12: rytme).
+Del 2 til 5 (rytme, fortegn, ventilgrep, korpsspråk og melodilesing) står på oversikten som «kommer snart» og bygges på samme motor.
 
 ## Prøve lokalt
 

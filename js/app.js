@@ -97,7 +97,7 @@
     const nytt = ferdigeAntall === 0;
     tekst.innerHTML = '<h1>' + (p.navn ? 'Hei, ' + fornavn() + '!' : 'Hei!') + '</h1>' +
       '<p>' + (nytt
-        ? 'Her lærer du å lese noter fra grunnen av. Hver leksjon tar 8–12 minutter: først en forklaring, så et gjennomgått eksempel, så øving med hint, og til slutt en liten test.'
+        ? 'Her lærer du å lese noter fra grunnen av. Hver leksjon tar 8 til 12 minutter: først en forklaring, så et gjennomgått eksempel, så øving med hint, og til slutt en liten test.'
         : 'Du har fullført <b>' + ferdigeAntall + ' av ' + alle.length + '</b> tilgjengelige leksjoner. Gode små økter hver dag er mer effektive enn én lang.') + '</p>';
     if (neste) {
       const b = $('button', 'primaer', (nytt ? 'Start leksjon ' : 'Fortsett med leksjon ') + neste.nr + ': ' + neste.tittel);
@@ -109,7 +109,7 @@
 
     if (ferdigeAntall > 0) {
       const rep = $('div', 'kort hav');
-      rep.innerHTML = '<h3>Daglig repetisjon</h3><p>Åtte spørsmål fra det du har lært – de du har slitt mest med kommer oftest. Det er repetisjon over tid som gjør at det sitter.</p>';
+      rep.innerHTML = '<h3>Daglig repetisjon</h3><p>Åtte spørsmål fra det du har lært, de du har slitt mest med kommer oftest. Det er repetisjon over tid som gjør at det sitter.</p>';
       const b = $('button', 'sekundaer', 'Start repetisjon');
       b.onclick = startRepetisjon;
       rep.appendChild(b);
@@ -180,7 +180,7 @@
       { verdi: 'G', tekst: '<b>G-nøkkel</b><small>«Krøllen». Vanlig for baryton i korps (B-stemt, notert som trompet).</small>', forhaand: function () { return Noter.renderStaff({ clef: 'G', width: 120, skala: 0.8, gap: 10 }).el; } },
       { verdi: 'F', tekst: '<b>F-nøkkel</b><small>Ser ut som en 9-er med to prikker. Brukes når notene står i C (bassnøkkel).</small>', forhaand: function () { return Noter.renderStaff({ clef: 'F', width: 120, skala: 0.8, gap: 10 }).el; } }
     ], p.nokkel, function (v) { p.nokkel = v; }));
-    kort.appendChild($('div', 'smaa', 'Usikker? Velg G-nøkkel og sjekk notene dine eller spør dirigenten – du kan bytte når som helst.'));
+    kort.appendChild($('div', 'smaa', 'Usikker? Velg G-nøkkel og sjekk notene dine eller spør dirigenten, du kan bytte når som helst.'));
 
     kort.appendChild($('label', '', 'Antall ventiler på barytonen'));
     kort.appendChild(radioGruppe('ventiler', [
@@ -198,7 +198,7 @@
     klLab.style.marginTop = '10px';
     const kl = $('input'); kl.type = 'checkbox'; kl.checked = !!p.klingende;
     klLab.appendChild(kl);
-    klLab.appendChild($('span', '', '<b>Spill av klingende tone</b><small>Gjelder G-nøkkel: en B-stemt baryton klinger en none (14 halvtoner) lavere enn notene står. Slått på høres tonene slik barytonen din faktisk låter. Hvis dype toner er vanskelige å høre på høyttaleren, kan du slå den av – da spilles tonen slik den står skrevet.</small>'));
+    klLab.appendChild($('span', '', '<b>Spill av klingende tone</b><small>Gjelder G-nøkkel: en B-stemt baryton klinger en none (14 halvtoner) lavere enn notene står. Slått på høres tonene slik barytonen din faktisk låter. Hvis dype toner er vanskelige å høre på høyttaleren, kan du slå den av, da spilles tonen slik den står skrevet.</small>'));
     kl.onchange = function () { klLab.classList.toggle('valgt', kl.checked); };
     kort.appendChild(klLab);
 
@@ -364,7 +364,7 @@
           const kort = $('div', 'kort resultat');
           kort.innerHTML = '<div style="display:flex;justify-content:center">' + window.lundeSvg(70) + '</div>' +
             '<h2>Øvingen er ferdig</h2><p>Du hadde <b>' + res.riktig + ' av ' + res.svart + '</b> riktig på første forsøk.' +
-            (res.riktig === res.svart ? ' Ingen feil – flott!' : ' De du bommet på er de som lønner seg å se på igjen.') + '</p>';
+            (res.riktig === res.svart ? ' Ingen feil, flott!' : ' De du bommet på er de som lønner seg å se på igjen.') + '</p>';
           const rad = $('div', 'knapperad'); rad.style.justifyContent = 'center';
           const mer = $('button', 'sekundaer', 'Øv litt mer');
           mer.onclick = function () { const ny = l.bygg(c).steg[i]; steg[i] = ny; kjorOvelse(ny); };
@@ -429,7 +429,7 @@
         kort.appendChild(rad);
       } else {
         kort.innerHTML = '<div style="display:flex;justify-content:center">' + window.lundeSvg(80) + '</div>' +
-          '<h2>Nesten – ikke helt i mål ennå</h2><p><span class="tall">' + Math.round(prosent * 100) + ' %</span><br>' + res.riktig + ' av ' + total + ' riktig. Du trenger ' + Math.round((s.bestaatt || 0.75) * 100) + ' %.</p>' +
+          '<h2>Nesten, ikke helt i mål ennå</h2><p><span class="tall">' + Math.round(prosent * 100) + ' %</span><br>' + res.riktig + ' av ' + total + ' riktig. Du trenger ' + Math.round((s.bestaatt || 0.75) * 100) + ' %.</p>' +
           '<p class="dempet">Det er helt normalt å måtte ta en runde til. Gå gjerne gjennom forklaringen en gang til først.</p>';
         const rad = $('div', 'knapperad'); rad.style.justifyContent = 'center';
         const igjen = $('button', 'sekundaer', 'Les leksjonen på nytt'); igjen.onclick = function () { i = 0; vis(); };
@@ -512,14 +512,14 @@
     ['Tonehøyde', 'Hvor høyt eller lavt en tone klinger. Høyere opp i notesystemet = høyere tone.'],
     ['Nøkkel', 'Tegnet helt til venstre som sier hvilken tone en bestemt linje har. G-nøkkel og F-nøkkel er vanligst.'],
     ['Hjelpelinje', 'Kort linje over eller under notesystemet for toner som ligger utenfor de fem linjene.'],
-    ['Oktav', 'Avstanden fra en tone til neste tone med samme navn – åtte trinn i rekken C D E F G A H C.'],
+    ['Oktav', 'Avstanden fra en tone til neste tone med samme navn, åtte trinn i rekken C D E F G A H C.'],
     ['Midtre C', 'C-en som ligger midt mellom de to nøklene. Den står på hjelpelinje under G-nøkkelen og over F-nøkkelen.']
   ];
   function visTeori() {
     rydd(); settNav('teori');
     const c = ctx();
     const kort = $('div', 'kort');
-    kort.innerHTML = '<h2>Teori – oppslag</h2><p class="dempet">Kort oppsummering av hver leksjon. Greit å ha åpen under korpsøvelsen.</p>';
+    kort.innerHTML = '<h2>Teori, oppslag</h2><p class="dempet">Kort oppsummering av hver leksjon. Greit å ha åpen under korpsøvelsen.</p>';
     app.appendChild(kort);
     Leksjoner.alle().forEach(function (l) {
       const d = $('details');
@@ -562,8 +562,8 @@
     let html = '<table><tr><th>Leksjon</th><th>Status</th><th>Beste</th><th>Forsøk</th><th>Tid</th></tr>';
     alle.forEach(function (l) {
       const f = Lagring.fremdrift(l.id);
-      html += '<tr><td>' + l.nr + '. ' + l.tittel + '</td><td>' + (f && f.ferdig ? '<span class="stjerner">' + stjernerHtml(f.stjerner) + '</span>' : (f ? 'påbegynt' : '–')) +
-        '</td><td>' + (f ? Math.round(f.beste * 100) + ' %' : '–') + '</td><td>' + (f ? f.forsok : '–') + '</td><td>' + (f ? tid(f.tid) : '–') + '</td></tr>';
+      html += '<tr><td>' + l.nr + '. ' + l.tittel + '</td><td>' + (f && f.ferdig ? '<span class="stjerner">' + stjernerHtml(f.stjerner) + '</span>' : (f ? 'påbegynt' : '-')) +
+        '</td><td>' + (f ? Math.round(f.beste * 100) + ' %' : '-') + '</td><td>' + (f ? f.forsok : '-') + '</td><td>' + (f ? tid(f.tid) : '-') + '</td></tr>';
     });
     html += '</table>';
     tabell.innerHTML = html;

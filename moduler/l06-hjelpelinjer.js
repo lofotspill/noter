@@ -1,4 +1,4 @@
-/* Leksjon 6 – Hjelpelinjer og utvidet register */
+/* Leksjon 6, Hjelpelinjer og utvidet register */
 Leksjoner.registrer({
   nr: 6, del: 1,
   tittel: 'Hjelpelinjer og utvidet register',
@@ -36,7 +36,7 @@ Leksjoner.registrer({
           type: 'info', tittel: 'Når notesystemet ikke rekker',
           html:
             '<p>Notesystemet har bare ni plasser. Barytonen går både høyere og lavere enn det, så systemet forlenges med korte linjer: <span class="begrep">hjelpelinjer</span>. De ser ut som små linjestumper over eller under notehodet.</p>' +
-            '<p>Du teller akkurat som før – ett trinn i alfabetet for hver linje og hvert mellomrom, bare lenger opp eller ned. Under ser du de to første plassene under og over systemet med navn i din nøkkel (' + Noter.nokkelNavn(c.clef) + '). Lenger ut kommer vi tilbake til.</p>',
+            '<p>Du teller akkurat som før, ett trinn i alfabetet for hver linje og hvert mellomrom, bare lenger opp eller ned. Under ser du de to første plassene under og over systemet med navn i din nøkkel (' + Noter.nokkelNavn(c.clef) + '). Lenger ut kommer vi tilbake til.</p>',
           visuelle: [{ type: 'flere', liste: [
             { type: 'noter', tittel: 'Under systemet', noter: nedenfor, spill: true, bredde: 380, gap: 56, skala: 0.95 },
             { type: 'noter', tittel: 'Over systemet', noter: ovenfor, spill: true, bredde: 380, gap: 56, skala: 0.95 }
@@ -45,13 +45,13 @@ Leksjoner.registrer({
         {
           type: 'info', tittel: 'Midtre C',
           html:
-            '<p>Et viktig holdepunkt er <b>midtre C</b>. Den står på første hjelpelinje <b>under</b> G-nøkkelens system, og på første hjelpelinje <b>over</b> F-nøkkelens system. Det er samme tone – midt mellom de to nøklene, som om systemene møtes i C.</p>' +
-            (c.clef === 'G' ? '<div class="merk rosa"><b>På barytonen:</b> midtre C (første hjelpelinje under systemet) spilles med <b>grep 0</b> – ingen ventiler. Det er en av de første tonene mange lærer. Lenger ned følger D = 13, H = 2, A = 12 og G = 13.</div>' : ''),
+            '<p>Et viktig holdepunkt er <b>midtre C</b>. Den står på første hjelpelinje <b>under</b> G-nøkkelens system, og på første hjelpelinje <b>over</b> F-nøkkelens system. Det er samme tone, midt mellom de to nøklene, som om systemene møtes i C.</p>' +
+            (c.clef === 'G' ? '<div class="merk rosa"><b>På barytonen:</b> midtre C (første hjelpelinje under systemet) spilles med <b>grep 0</b>, ingen ventiler. Det er en av de første tonene mange lærer. Lenger ned følger D = 13, H = 2, A = 12 og G = 13.</div>' : ''),
           visuelle: [{ type: 'flere', liste: [
             { type: 'noter', tittel: 'G-nøkkel', nokkel: 'G', noter: [{ pos: -2, label: 'C' }], spill: true, bredde: 300 },
             { type: 'noter', tittel: 'F-nøkkel', nokkel: 'F', noter: [{ pos: 10, label: 'C' }], spill: true, bredde: 300 }
           ] }],
-          etter: '<p class="dempet">Navnene i dette kurset er alltid de <b>skrevne</b> navnene – det du leser i notene.</p>'
+          etter: '<p class="dempet">Navnene i dette kurset er alltid de <b>skrevne</b> navnene, det du leser i notene.</p>'
         },
         {
           type: 'eksempel', tittel: 'Over og under systemet',
@@ -62,7 +62,7 @@ Leksjoner.registrer({
               visuell: { type: 'noter', noter: vei1, bredde: 330, spill: true } },
             { tekst: '<p>Samme metode nedover. <b>Start ved nederste linje</b> (<b>' + bokst(0) + '</b>) og tell nedover: mellomrommet under er <b>' + bokst(-1) + '</b>, første hjelpelinje <b>' + bokst(-2) + '</b>, mellomrommet under den <b>' + bokst(-3) + '</b>.</p>',
               visuell: { type: 'noter', noter: vei2, bredde: 380, spill: true } },
-            { tekst: '<p>Tommelregel: <b>hjelpelinjene er bare en forlengelse</b> av notesystemet. Ingenting nytt skjer – rekken C D E F G A H fortsetter.</p>',
+            { tekst: '<p>Tommelregel: <b>hjelpelinjene er bare en forlengelse</b> av notesystemet. Ingenting nytt skjer, rekken C D E F G A H fortsetter.</p>',
               visuell: { type: 'noter', noter: alleUtenfor, bredde: 640, gap: 56, skala: 1.0 } }
           ]
         },
@@ -74,7 +74,7 @@ Leksjoner.registrer({
         {
           type: 'info', tittel: 'Enda lenger ut',
           html:
-            '<p>Noen ganger går melodien enda lenger – to eller flere hjelpelinjer. Metoden er den samme: tell videre fra siste plass du kjenner. Under ser du hele rekken utenfor systemet i din nøkkel.</p>' +
+            '<p>Noen ganger går melodien enda lenger, to eller flere hjelpelinjer. Metoden er den samme: tell videre fra siste plass du kjenner. Under ser du hele rekken utenfor systemet i din nøkkel.</p>' +
             '<p>Hjelpelinjer du ikke bruker ofte, trenger du ikke kunne utenat. Du kan alltid telle deg frem.</p>',
           visuelle: [{ type: 'noter', noter: alleUtenfor, spill: true, bredde: 640, gap: 56, skala: 1.0, steg: 0.4 }]
         },

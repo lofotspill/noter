@@ -1,4 +1,4 @@
-/* Leksjon 9 – Pauser */
+/* Leksjon 9, Pauser */
 Leksjoner.registrer({
   nr: 9, del: 2,
   tittel: 'Pauser',
@@ -27,14 +27,14 @@ Leksjoner.registrer({
             '<p>Pauser står blant notene og får samme tellemåte. Under spiller du slag 1, holder pause på slag 2, og spiller igjen på 3 og 4.</p>' +
             '<p>På barytonen betyr en pause at du slutter å blåse, men at du <b>fortsetter å telle</b> og er klar til å komme inn igjen på riktig slag.</p>',
           visuelle: [{ type: 'rytme', elementer: R('q rq q q | rh h'), takt: [4, 4], tell: true, bredde: 560 }],
-          etter: '<p class="dempet">Hører du at det er stille på slag 2 i første takt, og på slag 1–2 i andre?</p>'
+          etter: '<p class="dempet">Hører du at det er stille på slag 2 i første takt, og på slag 1 til 2 i andre?</p>'
         },
         {
           type: 'eksempel', tittel: 'Slik leser du pauser',
           trinn: [
             { tekst: '<p>Her er en takt med en pause i. Hva slags pause er det?</p>',
               visuell: { type: 'rytme', elementer: R('q rh q'), takt: [4, 4], tell: true, spill: false, bredde: 480 } },
-            { tekst: '<p>En blokk som sitter <b>på linjen</b> er en <b>halvpause</b> – 2 slag. Takten blir: kvart (1) + halvpause (2) + kvart (1) = 4 slag.</p>',
+            { tekst: '<p>En blokk som sitter <b>på linjen</b> er en <b>halvpause</b>, 2 slag. Takten blir: kvart (1) + halvpause (2) + kvart (1) = 4 slag.</p>',
               visuell: { type: 'rytme', elementer: [{ v: 'q' }, { v: 'h', pause: true, tilstand: 'hl' }, { v: 'q' }], takt: [4, 4], tell: true, spill: false, bredde: 480 } },
             { tekst: '<p>Du spiller på slag <b>1</b>, er stille på <b>2 og 3</b>, og spiller på slag <b>4</b>. Hør rytmen og tell med.</p>',
               visuell: { type: 'rytme', elementer: R('q rh q'), takt: [4, 4], tell: true, bredde: 480 } }

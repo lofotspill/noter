@@ -77,7 +77,7 @@ const Lagring = (function () {
     },
     registrerRepetisjon: function () { d.repetisjoner++; lagre(); },
 
-    /* Sender til Google Skjema (hvis satt opp) – feiler stille */
+    /* Sender til Google Skjema (hvis satt opp), feiler stille */
     send: function (post) {
       post = Object.assign({
         navn: d.profil.navn || '(uten navn)',

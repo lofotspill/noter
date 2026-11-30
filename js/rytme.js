@@ -20,7 +20,7 @@ const Rytme = (function () {
   function sum(liste) { return liste.reduce(function (a, x) { return a + slag(x); }, 0); }
   function slagPerTakt(takt) { return takt ? takt[0] * 4 / takt[1] : 4; }
 
-  /* Kort skrivemåte: 'q q h~ | h. q' – bokstav = verdi, '.' = punktert, '~' = bundet til neste, r foran = pause */
+  /* Kort skrivemåte: 'q q h~ | h. q', bokstav = verdi, '.' = punktert, '~' = bundet til neste, r foran = pause */
   function fra(tekst) {
     const ut = [];
     tekst.split(/\s+/).forEach(function (tok) {
@@ -386,7 +386,7 @@ const Rytme = (function () {
       const store = plan.ons.length >= 6;
       const ok = mangler <= (store ? 1 : 0) && ekstra <= (store ? 1 : 0);
       status.textContent = '';
-      api.svar(ok, resultatTekst(treff, mangler, ekstra) + (ok ? '' : ' Prøv å telle høyt: «1 – 2 – 3 – 4».'));
+      api.svar(ok, resultatTekst(treff, mangler, ekstra) + (ok ? '' : ' Prøv å telle høyt: «1, 2, 3, 4».'));
     }
 
     start.onclick = function () {
@@ -497,7 +497,7 @@ const Rytme = (function () {
       ut.push({
         type: 'tapp', spm: o.spm || 'Trykk rytmen i takt', takt: taktart, bpm: o.bpm || 66, tell: o.tell !== false,
         elementer: o.elementer ? kopi(velg(o.elementer)) : lagRytme(o.takter || 2, bpt, o),
-        hint: o.hint || 'Tell høyt sammen med metronomen. Trykk akkurat når en note begynner – og ikke på pausene.',
+        hint: o.hint || 'Tell høyt sammen med metronomen. Trykk akkurat når en note begynner, og ikke på pausene.',
         forklaring: o.forklaring || ''
       });
     }
@@ -522,7 +522,7 @@ const Rytme = (function () {
       if (alt.length < 3) continue;
       ut.push({
         type: 'velgrytme', spm: 'Hvilken rytme hører du?', takt: taktart, bpm: o.bpm || 72, alternativer: alt, riktig: rnd(0, 2),
-        hint: 'Hør etter hvor mange toner du får på hvert slag – og hvor det er stille.',
+        hint: 'Hør etter hvor mange toner du får på hvert slag, og hvor det er stille.',
         forklaring: 'Lyden er laget av noter og pauser; sammenlign med notasjonen slag for slag.'
       });
       // plasser det riktige alternativet på tilfeldig plass uten å endre listen
@@ -633,7 +633,7 @@ const Rytme = (function () {
       const elem = lagRytme(2, slagPerTakt(t), { tillat: ['q', 'h'] });
       ut.push(valgOppg('Hvilken taktart passer? (Tell slagene mellom taktstrekene.)',
         { type: 'rytme', elementer: elem, takt: t, visTaktTegn: false, spill: false, bredde: 520 },
-        ['2/4', '3/4', '4/4'], t[0] - 2, 'Tell hvor mange slag det er mellom to taktstreker.', 'Det er ' + t[0] + ' slag i hver takt – altså ' + t[0] + '/4.'));
+        ['2/4', '3/4', '4/4'], t[0] - 2, 'Tell hvor mange slag det er mellom to taktstreker.', 'Det er ' + t[0] + ' slag i hver takt, altså ' + t[0] + '/4.'));
     }
     return blande(ut);
   };
@@ -651,7 +651,7 @@ const Rytme = (function () {
       // tegn uten automatiske taktstreker: én takt som ser ut til å være hele
       const tegn = { type: 'rytme', elementer: elem, takt: [20, 4], visTaktTegn: false, spill: false, bredde: 420, sluttstrek: false };
       ut.push(valgOppg('Taktarten er <b>' + takt[0] + '/4</b>. Stemmer antall slag i denne takten?',
-        { type: 'flere', liste: [{ type: 'html', html: '<div class="takt-merk">Taktart ' + takt[0] + '/4 – ' + takt[0] + ' slag i takten</div>' }, tegn] },
+        { type: 'flere', liste: [{ type: 'html', html: '<div class="takt-merk">Taktart ' + takt[0] + '/4, ' + takt[0] + ' slag i takten</div>' }, tegn] },
         ['For få slag', 'Riktig', 'For mange slag'], rettIdx, 'Legg sammen slagene i takten og sammenlign med ' + takt[0] + '.',
         'Takten har ' + s2 + ' slag; den skal ha ' + takt[0] + '.'));
     }
@@ -700,7 +700,7 @@ const Rytme = (function () {
       const stille = r.filter(function (e) { return e.pause; }).reduce(function (a, e) { return a + slag(e); }, 0);
       const alle = [1, 2, 3, 4];
       ut.push(valgOppg('Hvor mange slag er det <b>stille</b> i denne takten?', { type: 'rytme', elementer: r, takt: [4, 4], spill: false, bredde: 420, tell: true },
-        alle.map(slagTekst), alle.indexOf(stille), 'Legg sammen verdiene på pausene – ikke på notene.', 'Pausene varer til sammen ' + slagTekst(stille).toLowerCase() + '.'));
+        alle.map(slagTekst), alle.indexOf(stille), 'Legg sammen verdiene på pausene, ikke på notene.', 'Pausene varer til sammen ' + slagTekst(stille).toLowerCase() + '.'));
     }
     return ut;
   };

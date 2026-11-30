@@ -1,8 +1,8 @@
-/* Leksjon 7 – Puls og slag */
+/* Leksjon 7, Puls og slag */
 Leksjoner.registrer({
   nr: 7, del: 2,
   tittel: 'Puls og slag',
-  kort: 'Den jevne pulsen som all musikk hviler på – og hvordan du trykker i takt',
+  kort: 'Den jevne pulsen som all musikk hviler på, og hvordan du trykker i takt',
   min: 10,
 
   bygg: function (c) {
@@ -46,7 +46,7 @@ Leksjoner.registrer({
     }
     function sterkt() {
       return {
-        type: 'valg', spm: 'I en 4-deling («1 2 3 4») – hvilket slag er vanligvis sterkest?',
+        type: 'valg', spm: 'I en 4-deling («1 2 3 4»), hvilket slag er vanligvis sterkest?',
         valg: ['Slag 1', 'Slag 2', 'Slag 3', 'Slag 4'], riktig: 0, bland: false,
         hint: 'Det første slaget i hver takt får trykk.', forklaring: 'Slag 1 er sterkest. Det gjør at vi hører hvor hver takt begynner.'
       };
@@ -57,8 +57,9 @@ Leksjoner.registrer({
         {
           type: 'info', tittel: 'Pulsen',
           html:
-            '<p>Før vi ser på hvordan rytme skrives, skal du kjenne <span class="begrep">pulsen</span>. Pulsen er det jevne grunnslaget i musikken – det du tramper eller nikker i takt til. Hjerteslag og skritt når du går er en puls.</p>' +
+            '<p>Før vi ser på hvordan rytme skrives, skal du kjenne <span class="begrep">pulsen</span>. Pulsen er det jevne grunnslaget i musikken, det du tramper eller nikker i takt til. Hjerteslag og skritt når du går er en puls.</p>' +
             '<p>Notene i korpset forteller når du skal spille <i>i forhold til</i> pulsen. Skal du spille i takt med de andre, må du kjenne den.</p>' +
+            '<p>I korpset er det dirigenten som viser pulsen med hånden. Dirigenten slår første slag i takten nedover, så du ser hvor takten begynner. Etter hvert kan du kjenne pulsen selv og bruke dirigenten til å bekrefte den, ikke bare til å hente den.</p>' +
             '<p>Trykk «Start» og følg med på slagene. Skyv i glideren og hør hvordan tempoet endrer seg.</p>',
           visuelle: [{ type: 'metronom', bpm: 72, sterk: true }],
           etter: '<div class="merk rosa"><b>Prøv:</b> trampe eller nikk i takt med metronomen. Hvis du klarer å holde jevnt i 30 sekunder, har du pulsen.</div>'
@@ -67,7 +68,7 @@ Leksjoner.registrer({
           type: 'info', tittel: 'Tempo og slag',
           html:
             '<p>Hastigheten på pulsen kalles <span class="begrep">tempo</span>. Det regnes i <b>slag per minutt</b> (BPM). 60 betyr ett slag i sekundet. 120 er dobbelt så raskt.</p>' +
-            '<p>Slagene regnes ofte i grupper: «<b>1</b> 2 3 4, <b>1</b> 2 3 4». Det første slaget i hver gruppe er litt sterkere. Gruppene kalles <span class="begrep">takter</span> – mer om det i leksjon 10.</p>',
+            '<p>Slagene regnes ofte i grupper: «<b>1</b> 2 3 4, <b>1</b> 2 3 4». Det første slaget i hver gruppe er litt sterkere. Gruppene kalles <span class="begrep">takter</span>, mer om det i leksjon 10.</p>',
           visuelle: [{ type: 'klikkspor', spor: [{ tittel: 'Sakte (60)', bpm: 60, antall: 8, sterk: true }, { tittel: 'Moderat (90)', bpm: 90, antall: 8, sterk: true }, { tittel: 'Raskt (130)', bpm: 130, antall: 8, sterk: true }] }]
         },
         {
@@ -75,9 +76,9 @@ Leksjoner.registrer({
           trinn: [
             { tekst: '<p>I rytmeoppgavene ser du rytmen som en linje med noter. Under hver note står tallet på slaget den faller på.</p>',
               visuell: { type: 'rytme', elementer: Rytme.fra('q q q q'), takt: [4, 4], tell: true, bredde: 460, spill: false } },
-            { tekst: '<p>Du trykker på «Start». Metronomen teller inn én takt («1 – 2 – 3 – 4»), og så trykker du på knappen – eller mellomromstasten – hver gang det står en note.</p><p>Her er det en kvartnote på hvert slag, altså fire like trykk per takt.</p>',
+            { tekst: '<p>Du trykker på «Start». Metronomen teller inn én takt («1, 2, 3, 4»), og så trykker du på knappen, eller mellomromstasten, hver gang det står en note.</p><p>Her er det en kvartnote på hvert slag, altså fire like trykk per takt.</p>',
               visuell: { type: 'rytme', elementer: Rytme.fra('q q q q'), takt: [4, 4], tell: true, bredde: 460, bpm: 66 } },
-            { tekst: '<p>Du får tilbakemelding på hvilke slag du traff (grønt) og hvilke du bommet på (rødt). Du trenger ikke være millimeterpresis – vi ser etter at du <b>trykker på riktig slag</b>.</p>',
+            { tekst: '<p>Du får tilbakemelding på hvilke slag du traff (grønt) og hvilke du bommet på (rødt). Du trenger ikke være millimeterpresis, vi ser etter at du <b>trykker på riktig slag</b>.</p>',
               visuell: { type: 'rytme', elementer: [{ v: 'q', tilstand: 'ok' }, { v: 'q', tilstand: 'ok' }, { v: 'q', tilstand: 'bad' }, { v: 'q', tilstand: 'ok' }], takt: [4, 4], tell: true, bredde: 460, spill: false } }
           ]
         },

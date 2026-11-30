@@ -1,4 +1,4 @@
-/* Leksjon 12 – Rytmelek */
+/* Leksjon 12, Rytmelek */
 Leksjoner.registrer({
   nr: 12, del: 2,
   tittel: 'Rytmelek',

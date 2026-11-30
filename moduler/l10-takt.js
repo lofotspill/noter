@@ -1,4 +1,4 @@
-/* Leksjon 10 – Takt og taktart */
+/* Leksjon 10, Takt og taktart */
 Leksjoner.registrer({
   nr: 10, del: 2,
   tittel: 'Takt og taktart',
@@ -34,7 +34,7 @@ Leksjoner.registrer({
         {
           type: 'eksempel', tittel: 'Slik sjekker du en takt',
           trinn: [
-            { tekst: '<p>Her er en takt i 4/4 – men stemmer den? Vi legger sammen slagene.</p>',
+            { tekst: '<p>Her er en takt i 4/4, men stemmer den? Vi legger sammen slagene.</p>',
               visuell: { type: 'rytme', elementer: R('q h q'), takt: [4, 4], spill: false, bredde: 460 } },
             { tekst: '<p>Kvartnote (1) + halvnote (2) + kvartnote (1) = <b>4 slag</b>. Det stemmer med 4/4.</p>',
               visuell: { type: 'rytme', elementer: R('q h q'), takt: [4, 4], tell: true, bredde: 460 } },

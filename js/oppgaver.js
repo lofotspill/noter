@@ -145,7 +145,7 @@ const Oppgaver = (function () {
       st.settNote(0, ok ? 'ok' : 'bad');
       if (!ok && api.visFasit()) merkRiktigBokstav(rad, riktig);
       if (ok) Lyd.spill(Noter.posMidi(t.pos, clef), { notesystem: true });
-      api.svar(ok, t.forklaring || ('Noten står på ' + Noter.posNavn(t.pos) + ' i ' + Noter.nokkelNavn(clef) + ' – det er <b>' + riktig + '</b>.'));
+      api.svar(ok, t.forklaring || ('Noten står på ' + Noter.posNavn(t.pos) + ' i ' + Noter.nokkelNavn(clef) + ', det er <b>' + riktig + '</b>.'));
     });
   };
 
@@ -159,7 +159,7 @@ const Oppgaver = (function () {
     }
     const st = Noter.renderStaff({
       clef: clef, notes: [], range: omr, width: t.bredde || 420, skala: 1.3, markerLinjer: t.markerLinjer,
-      alt: 'Tomt notesystem – trykk der noten skal stå',
+      alt: 'Tomt notesystem, trykk der noten skal stå',
       klikk: {
         omraade: omr,
         paa: function (p) {
@@ -225,8 +225,8 @@ const Oppgaver = (function () {
   };
 
   /* ---------- Kjøreren ---------- */
-  const OK_LINJER = ['Riktig!', 'Det stemmer.', 'Bra jobbet.', 'Akkurat.', 'Ja – den satt.'];
-  const FEIL_LINJER = ['Ikke helt.', 'Nesten.', 'Der snublet du litt – det gjør alle.', 'Ikke den denne gangen.'];
+  const OK_LINJER = ['Riktig!', 'Det stemmer.', 'Bra jobbet.', 'Akkurat.', 'Ja, den satt.'];
+  const FEIL_LINJER = ['Ikke helt.', 'Nesten.', 'Der snublet du litt, det gjør alle.', 'Ikke den denne gangen.'];
 
   function kjor(container, oppgaver, opt) {
     const modus = opt.modus || 'selvstendig';           // veiledet | selvstendig | test
@@ -352,7 +352,7 @@ const Oppgaver = (function () {
       ut.push({
         type: 'velgnote', spm: 'Trykk på den <b>' + (hoyest ? 'høyeste' : 'laveste') + '</b> noten.',
         posisjoner: p, riktig: p.indexOf(m),
-        hint: 'Sammenlign hvor høyt oppe notehodene sitter. Det er plasseringen som teller – ikke fargen eller størrelsen.',
+        hint: 'Sammenlign hvor høyt oppe notehodene sitter. Det er plasseringen som teller, ikke fargen eller størrelsen.',
         forklaring: 'Den ' + (hoyest ? 'høyeste' : 'laveste') + ' noten er den som sitter ' + (hoyest ? 'høyest opp' : 'lavest ned') + '.'
       });
     }
@@ -391,7 +391,7 @@ const Oppgaver = (function () {
       ut.push({
         type: 'klikk', spm: 'Trykk på <b>' + Noter.posNavn(p) + '</b>.', mal: [p],
         hint: 'Tell alltid nedenfra: nederste linje er 1. linje, mellomrommet over den er 1. mellomrom, så 2. linje, og så videre.',
-        forklaring: 'Slik teller du: nedenfra og opp – linje, mellomrom, linje, mellomrom …'
+        forklaring: 'Slik teller du: nedenfra og opp, linje, mellomrom, linje, mellomrom …'
       });
     });
     return ut;
@@ -422,7 +422,7 @@ const Oppgaver = (function () {
         visuell: { type: 'noter', noter: [{ pos: p }], bredde: 260 }, valg: ['På en linje', 'I et mellomrom'],
         riktig: Noter.erLinje(p) ? 0 : 1, bland: false,
         hint: 'Går det en linje rett gjennom notehodet, står noten på linjen.',
-        forklaring: Noter.erLinje(p) ? 'Linjen går gjennom notehodet – da står noten på en linje.' : 'Notehodet ligger mellom to linjer – da står noten i et mellomrom.'
+        forklaring: Noter.erLinje(p) ? 'Linjen går gjennom notehodet, da står noten på en linje.' : 'Notehodet ligger mellom to linjer, da står noten i et mellomrom.'
       });
     });
     return ut;
@@ -467,7 +467,7 @@ const Oppgaver = (function () {
       const antall = kandidater.filter(function (q) { return Noter.bokstav(q, clef) === l; }).length;
       ut.push({
         type: 'klikk', bokstav: l, omraade: [lav, hoy], bredde: 440,
-        spm: 'Sett en note på tonen <b>' + l + '</b>.' + (antall > 1 ? ' <span class="smaa">Det finnes flere riktige steder – velg ett.</span>' : ''),
+        spm: 'Sett en note på tonen <b>' + l + '</b>.' + (antall > 1 ? ' <span class="smaa">Det finnes flere riktige steder, velg ett.</span>' : ''),
         hint: navnHint(p, clef)
       });
     });
@@ -481,8 +481,8 @@ const Oppgaver = (function () {
       const t = i % 3;
       const a = rnd(0, 6);
       let spm, fasit, forkl;
-      if (t === 0) { spm = 'Hvilken tone kommer <b>etter</b> ' + N[a] + '?'; fasit = N[(a + 1) % 7]; forkl = 'Rekken er C D E F G A H – og så C igjen. Etter ' + N[a] + ' kommer ' + fasit + '.'; }
-      else if (t === 1) { spm = 'Hvilken tone kommer <b>rett før</b> ' + N[a] + '?'; fasit = N[(a + 6) % 7]; forkl = 'Rekken er C D E F G A H – og så C igjen. Rett før ' + N[a] + ' kommer ' + fasit + '.'; }
+      if (t === 0) { spm = 'Hvilken tone kommer <b>etter</b> ' + N[a] + '?'; fasit = N[(a + 1) % 7]; forkl = 'Rekken er C D E F G A H, og så C igjen. Etter ' + N[a] + ' kommer ' + fasit + '.'; }
+      else if (t === 1) { spm = 'Hvilken tone kommer <b>rett før</b> ' + N[a] + '?'; fasit = N[(a + 6) % 7]; forkl = 'Rekken er C D E F G A H, og så C igjen. Rett før ' + N[a] + ' kommer ' + fasit + '.'; }
       else { spm = 'Hvilken tone ligger <b>mellom</b> ' + N[a] + ' og ' + N[(a + 2) % 7] + '?'; fasit = N[(a + 1) % 7]; forkl = 'Mellom ' + N[a] + ' og ' + N[(a + 2) % 7] + ' ligger ' + fasit + '.'; }
       const valg = [fasit];
       blande(N.filter(function (x) { return x !== fasit; })).slice(0, 3).forEach(function (x) { valg.push(x); });
@@ -491,7 +491,7 @@ const Oppgaver = (function () {
     return ut;
   };
 
-  /* «Trykk på tonen X» – velg riktig note blant fire, kun med notesystemet */
+  /* «Trykk på tonen X», velg riktig note blant fire, kun med notesystemet */
   Gen.velgNavn = function (n, clef, lav, hoy) {
     const ut = [];
     for (let i = 0; i < n; i++) {
@@ -526,7 +526,7 @@ const Oppgaver = (function () {
         type: 'valg', spm: 'Hvor mange <b>hjelpelinjer</b> trenger denne noten?',
         visuell: { type: 'noter', noter: [{ pos: p }], bredde: 260 }, valg: ['Ingen', 'En', 'To'], riktig: a, bland: false,
         hint: 'Hjelpelinjene fortsetter systemets linjer utover, og trengs bare for å komme fram til noten.',
-        forklaring: a === 0 ? 'Noten ligger i mellomrommet like utenfor systemet – ingen hjelpelinje trengs.' : 'Noten trenger ' + (a === 1 ? 'én hjelpelinje' : 'to hjelpelinjer') + ' for å nå fram.'
+        forklaring: a === 0 ? 'Noten ligger i mellomrommet like utenfor systemet, ingen hjelpelinje trengs.' : 'Noten trenger ' + (a === 1 ? 'én hjelpelinje' : 'to hjelpelinjer') + ' for å nå fram.'
       });
     });
     return ut;

@@ -10,7 +10,7 @@ const Leksjoner = (function () {
     { nr: 5, tittel: 'Korpsspråk og lesing', tekst: 'Gjentakelser, dynamikk, tempo og lesing av melodier' }
   ];
 
-  /* Hele planen – også leksjoner som ikke er bygget ennå (vises som «kommer») */
+  /* Hele planen, også leksjoner som ikke er bygget ennå (vises som «kommer») */
   const plan = [
     [1, 1, 'Høye og lave toner'], [2, 1, 'Notelinjer og mellomrom'], [3, 1, 'Nøkkelen'],
     [4, 1, 'Notenavn'], [5, 1, 'Fra ventiltall til noter'], [6, 1, 'Hjelpelinjer og utvidet register'],
