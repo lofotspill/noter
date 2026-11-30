@@ -53,6 +53,18 @@ const Ventil = (function () {
     boks.appendChild(rad);
   };
 
+  /* Liten tabell (navn og grep) for plassene lo..hi, til hint */
+  function miniTabell(clef, lo, hi) {
+    let a = '', b = '';
+    for (let p = lo; p <= hi; p++) {
+      const g = grepPos(p, clef);
+      if (!g) continue;
+      a += '<th>' + Noter.bokstav(p, clef) + '</th>';
+      b += '<td>' + g + '</td>';
+    }
+    return '<div class="tabellramme"><table class="grepTabell halvtabell"><tr>' + a + '</tr><tr>' + b + '</tr></table></div><div class="smaa">Fra lavest til høyest.</div>';
+  }
+
   /* ---------- Generatorer ---------- */
   const rnd = Oppgaver.rnd, blande = Oppgaver.blande, G = Oppgaver.Gen;
   const ALLE = ['0', '1', '2', '12', '13', '23', '123'];
@@ -75,7 +87,7 @@ const Ventil = (function () {
         type: 'valg', spm: 'Hvilket <b>ventilgrep</b> har denne noten?',
         visuell: { type: 'noter', noter: [{ pos: p }], bredde: 260 },
         valg: valg.map(tekstGrep), riktig: valg.indexOf(g), bland: false,
-        hint: 'Finn først navnet på noten: den heter ' + bokst + '. Se i tabellen i forklaringen hvilket grep ' + bokst + ' har.',
+        hint: 'Finn først navnet på noten: den heter <b>' + bokst + '</b>. Se så hvilket grep ' + bokst + ' har:' + miniTabell(clef, lo, hi),
         forklaring: 'Noten heter ' + bokst + ' og spilles med grep ' + g + '.'
       });
     });
@@ -123,5 +135,5 @@ const Ventil = (function () {
     return ut;
   };
 
-  return { grep: grep, grepPos: grepPos, posMedGrep: posMedGrep, svg: svg, posListe: posListe, tekstGrep: tekstGrep, ALLE: ALLE };
+  return { miniTabell: miniTabell, grep: grep, grepPos: grepPos, posMedGrep: posMedGrep, svg: svg, posListe: posListe, tekstGrep: tekstGrep, ALLE: ALLE };
 })();

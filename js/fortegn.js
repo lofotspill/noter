@@ -405,3 +405,46 @@ const Fortegn = (function () {
     rekkeTekst: rekkeTekst, senk: senk, ENHARMONISK: ENHARMONISK
   };
 })();
+
+/* Grepkart: alle toner barytonen din har, med navn og ventilgrep, på notesystemet */
+(function () {
+  const $ = Oppgaver.$;
+  function noterFor(clef, type) {
+    const ut = [];
+    for (let p = -9; p <= 16; p++) {
+      const l = Noter.bokstav(p, clef);
+      let f = null;
+      if (type === '#') { if (['C', 'D', 'F', 'G', 'A'].indexOf(l) < 0) continue; f = '#'; }
+      if (type === 'b') { if (['D', 'E', 'G', 'A', 'H'].indexOf(l) < 0) continue; f = 'b'; }
+      const g = Ventil.grep(Noter.noteMidi({ pos: p, fortegn: f }, clef), clef);
+      if (!g) continue;
+      ut.push({ pos: p, fortegn: f || undefined, label: Fortegn.navn(l, f), label2: g });
+    }
+    return ut;
+  }
+  Oppgaver.Vis.grepkart = function (spec, boks, ctx) {
+    const clef = (ctx && ctx.clef) || 'G';
+    const faner = [['nat', 'Vanlige toner'], ['#', 'Med kryss'], ['b', 'Med b']];
+    const rad = $('div', 'melodi-valg');
+    const felt = $('div', 'melodi');
+    function tegn(type) {
+      felt.innerHTML = '';
+      const alle = noterFor(clef, type === 'nat' ? null : type);
+      const per = spec.perLinje || 8;
+      for (let i = 0; i < alle.length; i += per) {
+        const st = Noter.renderStaff({ clef: clef, notes: alle.slice(i, i + per), gap: 66, width: 112 + per * 66 + 16, range: [-1, 9] });
+        st.el.classList.add('melodilinje');
+        felt.appendChild(st.el);
+      }
+    }
+    faner.forEach(function (f, k) {
+      const b = $('button', 'liten' + (k === 0 ? ' valgt' : ''), f[1]);
+      b.onclick = function () { rad.querySelectorAll('button').forEach(function (x) { x.classList.remove('valgt'); }); b.classList.add('valgt'); tegn(f[0]); };
+      rad.appendChild(b);
+    });
+    boks.appendChild(rad);
+    boks.appendChild(felt);
+    boks.appendChild($('div', 'smaa', 'Navnet står øverst og ventilgrepet under. Tonene helt øverst og nederst er vanskeligere å få til, og kommer etter hvert.'));
+    tegn('nat');
+  };
+})();

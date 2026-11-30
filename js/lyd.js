@@ -17,7 +17,8 @@ const Lyd = (function () {
 
   function frekv(m) { return 440 * Math.pow(2, (m - 69) / 12); }
 
-  function tone(m, t0, dur, vol) {
+  /* Myk tone (klikk, metronom og små lydeffekter) */
+  function myk(m, t0, dur, vol) {
     const c = ctx;
     const g = c.createGain();
     const f = c.createBiquadFilter();
@@ -47,6 +48,51 @@ const Lyd = (function () {
     o2.stop(t0 + dur + 0.05);
     aktive.push(o1, o2);
     o1.onended = function () { aktive = aktive.filter(function (x) { return x !== o1 && x !== o2; }); };
+  }
+
+  /* Messingaktig tone: sagtann gjennom et filter som åpner seg i ansatsen, slik en baryton gjør.
+     Overtonene gjør også dype toner tydelige på små høyttalere. */
+  function messing(m, t0, dur, vol) {
+    const c = ctx;
+    const fr = frekv(m);
+    const g = c.createGain();
+    const f = c.createBiquadFilter();
+    f.type = 'lowpass';
+    f.Q.value = 1.2;
+    const o1 = c.createOscillator();
+    const o2 = c.createOscillator();
+    const g2 = c.createGain();
+    o1.type = 'sawtooth';
+    o2.type = 'sine';
+    o1.frequency.value = fr;
+    o2.frequency.value = fr;
+    g2.gain.value = 0.9;
+    o1.connect(f);
+    f.connect(g);
+    o2.connect(g2);
+    g2.connect(g);
+    g.connect(c.destination);
+    const topp = Math.min(fr * 9, 3800), hvile = Math.min(Math.max(fr * 5, 700), 2600);
+    f.frequency.setValueAtTime(fr * 1.5, t0);
+    f.frequency.linearRampToValueAtTime(topp, t0 + 0.07);
+    f.frequency.linearRampToValueAtTime(hvile, t0 + 0.25);
+    const v = (vol == null ? 0.28 : vol) * 0.62;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(v, t0 + 0.045);
+    g.gain.setValueAtTime(v * 0.82, t0 + Math.max(0.07, dur - 0.14));
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o1.start(t0);
+    o2.start(t0);
+    o1.stop(t0 + dur + 0.05);
+    o2.stop(t0 + dur + 0.05);
+    aktive.push(o1, o2);
+    o1.onended = function () { aktive = aktive.filter(function (x) { return x !== o1 && x !== o2; }); };
+  }
+
+  /* Toner under C6 får messingklang, høyere (klikk og effekter) får myk klang */
+  function tone(m, t0, dur, vol, klang) {
+    if (klang === 'myk' || (klang == null && m >= 84)) myk(m, t0, dur, vol);
+    else messing(m, t0, dur, vol);
   }
 
   const api = {
@@ -87,14 +133,14 @@ const Lyd = (function () {
     riktig() {
       if (!paa || !init()) return;
       const t = ctx.currentTime + 0.01;
-      tone(84, t, 0.18, 0.12);
-      tone(91, t + 0.12, 0.35, 0.12);
+      tone(84, t, 0.18, 0.12, 'myk');
+      tone(91, t + 0.12, 0.35, 0.12, 'myk');
     },
     feil() {
       if (!paa || !init()) return;
       const t = ctx.currentTime + 0.01;
-      tone(57, t, 0.22, 0.12);
-      tone(55, t + 0.14, 0.3, 0.1);
+      tone(57, t, 0.22, 0.12, 'myk');
+      tone(55, t + 0.14, 0.3, 0.1, 'myk');
     },
     stopp() {
       aktive.forEach(function (o) { try { o.stop(); } catch (e) { /* ok */ } });
@@ -111,7 +157,7 @@ const Lyd = (function () {
     planlegg(items) {
       if (!paa || !init()) return null;
       const t0 = ctx.currentTime + 0.12;
-      items.forEach(function (it) { tone(it.midi, t0 + it.t, it.dur || 0.15, it.vol); });
+      items.forEach(function (it) { tone(it.midi + (it.notesystem ? offset : 0), t0 + it.t, it.dur || 0.15, it.vol, it.klang); });
       return { perf: performance.now() + (t0 - ctx.currentTime) * 1000 };
     },
     erPaa() { return paa; },

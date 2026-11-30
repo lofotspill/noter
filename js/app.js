@@ -97,7 +97,7 @@
     const nytt = ferdigeAntall === 0;
     tekst.innerHTML = '<h1>' + (p.navn ? 'Hei, ' + fornavn() + '!' : 'Hei!') + '</h1>' +
       '<p>' + (nytt
-        ? 'Her lærer du å lese noter fra grunnen av. Hver leksjon tar 8 til 12 minutter: først en forklaring, så et gjennomgått eksempel, så øving med hint, og til slutt en liten test.'
+        ? 'Her lærer du å lese noter fra grunnen av. Hver leksjon tar 10 til 15 minutter: først en forklaring, så et gjennomgått eksempel, så øving med hint, og til slutt en liten test.'
         : 'Du har fullført <b>' + ferdigeAntall + ' av ' + alle.length + '</b> tilgjengelige leksjoner. Gode små økter hver dag er mer effektive enn én lang.') + '</p>';
     if (neste) {
       const b = $('button', 'primaer', (nytt ? 'Start leksjon ' : 'Fortsett med leksjon ') + neste.nr + ': ' + neste.tittel);
@@ -182,11 +182,6 @@
     ], p.nokkel, function (v) { p.nokkel = v; }));
     kort.appendChild($('div', 'smaa', 'Usikker? Velg G-nøkkel og sjekk notene dine eller spør dirigenten, du kan bytte når som helst.'));
 
-    kort.appendChild($('label', '', 'Antall ventiler på barytonen'));
-    kort.appendChild(radioGruppe('ventiler', [
-      { verdi: 3, tekst: '<b>Tre ventiler</b>' }, { verdi: 4, tekst: '<b>Fire ventiler</b>' }
-    ], p.ventiler, function (v) { p.ventiler = +v; }));
-
     const lydLab = $('label', 'radio' + (p.lyd !== false ? ' valgt' : ''));
     lydLab.style.marginTop = '16px';
     const lyd = $('input'); lyd.type = 'checkbox'; lyd.checked = p.lyd !== false;
@@ -217,7 +212,7 @@
     const lagre = $('button', 'primaer', forste ? 'Start' : 'Lagre');
     lagre.onclick = function () {
       Lagring.settProfil({
-        navn: navn.value.trim(), nokkel: p.nokkel, ventiler: p.ventiler, lyd: lyd.checked, klingende: kl.checked,
+        navn: navn.value.trim(), nokkel: p.nokkel, ventiler: 3, lyd: lyd.checked, klingende: kl.checked,
         laasOpp: laasOpp ? laasOpp.checked : profil().laasOpp
       });
       brukLyd();
@@ -521,6 +516,10 @@
     const kort = $('div', 'kort');
     kort.innerHTML = '<h2>Teori, oppslag</h2><p class="dempet">Kort oppsummering av hver leksjon. Greit å ha åpen under korpsøvelsen.</p>';
     app.appendChild(kort);
+    const kart = $('div', 'kort');
+    kart.innerHTML = '<h3>Grepkart for barytonen (' + Noter.nokkelNavn(c.clef) + ')</h3>';
+    kart.appendChild(Oppgaver.visuell({ type: 'grepkart' }, c));
+    app.appendChild(kart);
     Leksjoner.alle().forEach(function (l) {
       const d = $('details');
       d.appendChild($('summary', '', l.nr + '. ' + l.tittel));

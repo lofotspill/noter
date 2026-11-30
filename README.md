@@ -6,8 +6,10 @@ Dette er en ren statisk nettside, ingen byggesteg, ingen server, ingen avhengigh
 
 ## Status
 
-Ferdig så langt: Del 1 (leksjon 1 til 6: tonehøyde, notelinjer, nøkkelen, notenavn, ventiltall til noter, hjelpelinjer), Del 2 (leksjon 7 til 12: rytme) og Del 3 (leksjon 13 til 15: hele og halve toner, fortegn, toneart).
-Del 2 til 5 (rytme, fortegn, ventilgrep, korpsspråk og melodilesing) står på oversikten som «kommer snart» og bygges på samme motor.
+Ferdig så langt: Del 1 (leksjon 1 til 6: tonehøyde, notelinjer, nøkkelen, notenavn, ventiltall til noter, hjelpelinjer), Del 2 (leksjon 7 til 12: rytme, med dirigentslag), Del 3 (leksjon 13 til 15: hele og halve toner, fortegn, toneart) og leksjon 16 (les og spill melodier, der ventiltallene tones ut).
+Gjenstår: leksjon 17 (alle ventilgrep og omfang) og Del 5 (repetisjoner og hopptegn, dynamikk og tempo, lese en korpsstemme, avsluttende prøve).
+
+Under *Teori* ligger et grepkart med alle toner barytonen har, med og uten fortegn.
 
 ## Prøve lokalt
 

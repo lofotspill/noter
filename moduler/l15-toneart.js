@@ -48,7 +48,9 @@ Leksjoner.registrer({
           type: 'info', tittel: 'Toneart',
           html:
             '<p>Forhåndstegnene forteller også hvilken <span class="begrep">toneart</span> stykket står i, altså hvilken tone det "hviler" på. Du hører navn som <b>B-dur</b> og <b>Ess-dur</b> når dirigenten og de andre snakker om hva dere skal spille. Disse sju er de vanligste å starte med:</p>' + tonearttabell() +
-            '<p class="dempet">Dette er tonearten slik den står skrevet i noten din. Fordi barytonen er B-stemt, kan det klingende resultatet være en annen toneart. Det trenger du ikke tenke på nå.</p>',
+            (clef === 'G'
+              ? '<div class="merk rosa"><b>I korpset:</b> Når dirigenten snakker om tonearten for hele korpset, er det ofte den <b>klingende</b> tonearten. Barytonen din er B-stemt, så stemmen din står en hel tone høyere enn det som klinger. Klingende B-dur står derfor som <b>C-dur</b> i heftet ditt, Ess-dur som <b>F-dur</b>, F-dur som <b>G-dur</b> og As-dur som <b>B-dur</b>. Det er grunnen til at du ofte har færre b-er enn fløytene. Når du leser, er det alltid tegnene i ditt eget hefte som gjelder.</div>'
+              : '<div class="merk rosa"><b>I korpset:</b> Noter i F-nøkkel er skrevet slik de klinger. Tonearten dirigenten sier, er derfor den samme som står i heftet ditt.</div>'),
           visuelle: []
         },
         {

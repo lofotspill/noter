@@ -27,7 +27,7 @@ Leksjoner.registrer({
         type: 'valg', spm: 'Hvor mange slag hører du?',
         visuell: { type: 'klikkspor', spor: [{ tittel: 'Spill klikkene', bpm: 90, antall: n }] },
         valg: alle.map(String), riktig: 1, bland: false,
-        hint: 'Telle høyt i hodet: «1, 2, 3 …». Du kan spille igjen.', forklaring: 'Det var ' + n + ' slag.'
+        hint: 'Tell i hodet: «1, 2, 3 …». Du kan spille av igjen.', forklaring: 'Det var ' + n + ' slag.'
       };
     }
     function hva() {
@@ -62,7 +62,7 @@ Leksjoner.registrer({
             '<p>I korpset er det dirigenten som viser pulsen med hånden. Dirigenten slår første slag i takten nedover, så du ser hvor takten begynner. Etter hvert kan du kjenne pulsen selv og bruke dirigenten til å bekrefte den, ikke bare til å hente den.</p>' +
             '<p>Trykk «Start» og følg med på slagene. Skyv i glideren og hør hvordan tempoet endrer seg.</p>',
           visuelle: [{ type: 'metronom', bpm: 72, sterk: true }],
-          etter: '<div class="merk rosa"><b>Prøv:</b> trampe eller nikk i takt med metronomen. Hvis du klarer å holde jevnt i 30 sekunder, har du pulsen.</div>'
+          etter: '<div class="merk rosa"><b>Prøv:</b> tramp eller nikk i takt med metronomen. Hvis du klarer å holde jevnt i 30 sekunder, har du pulsen.</div>'
         },
         {
           type: 'info', tittel: 'Tempo og slag',

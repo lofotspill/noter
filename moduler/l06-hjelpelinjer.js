@@ -46,7 +46,7 @@ Leksjoner.registrer({
           type: 'info', tittel: 'Midtre C',
           html:
             '<p>Et viktig holdepunkt er <b>midtre C</b>. Den står på første hjelpelinje <b>under</b> G-nøkkelens system, og på første hjelpelinje <b>over</b> F-nøkkelens system. Det er samme tone, midt mellom de to nøklene, som om systemene møtes i C.</p>' +
-            (c.clef === 'G' ? '<div class="merk rosa"><b>På barytonen:</b> midtre C (første hjelpelinje under systemet) spilles med <b>grep 0</b>, ingen ventiler. Det er en av de første tonene mange lærer. Lenger ned følger D = 13, H = 2, A = 12 og G = 13.</div>' : ''),
+            (c.clef === 'G' ? '<div class="merk rosa"><b>På barytonen:</b> midtre C (første hjelpelinje under systemet) spilles med <b>grep 0</b>, ingen ventiler. Det er en av de første tonene mange lærer. Rett over ligger D = 13. Lenger ned følger H = 2, A = 12 og G = 13.</div>' : ''),
           visuelle: [{ type: 'flere', liste: [
             { type: 'noter', tittel: 'G-nøkkel', nokkel: 'G', noter: [{ pos: -2, label: 'C' }], spill: true, bredde: 300 },
             { type: 'noter', tittel: 'F-nøkkel', nokkel: 'F', noter: [{ pos: 10, label: 'C' }], spill: true, bredde: 300 }

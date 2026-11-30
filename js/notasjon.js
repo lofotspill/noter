@@ -90,6 +90,7 @@ const Noter = (function () {
     let minP = 0, maxP = 8;
     if (o.range) { minP = Math.min(minP, o.range[0]); maxP = Math.max(maxP, o.range[1]); }
     notes.forEach(function (n) {
+      if (n.pause) return;
       minP = Math.min(minP, n.pos - 1);
       maxP = Math.max(maxP, n.pos + 1);
       if ((n.dur || 'q') !== 'w') {
@@ -102,12 +103,28 @@ const Noter = (function () {
     if (visKlav && clef === 'G') { minP = Math.min(minP, -3.3); maxP = Math.max(maxP, 11.4); }
     minP -= 1; maxP += 1;
     const forhStart = visKlav ? 74 : 22;
-    const x0 = Math.max(visKlav ? 112 : 36, forh ? forhStart + forh.antall * 15 + 30 : 0);
+    let x0 = Math.max(visKlav ? 112 : 36, forh ? forhStart + forh.antall * 15 + 30 : 0);
+    const taktX = x0 - 14;
+    if (o.taktart) x0 += 34;
+    /* Proporsjonal plassering (melodier): bredde etter notelengde, plass til taktstreker */
+    const VERDI = { w: 4, h: 2, q: 1, e: 0.5 };
+    let xs = null, strekX = [];
+    if (o.proporsjonal) {
+      xs = []; let xx = x0 + 6;
+      notes.forEach(function (nt) {
+        const b = (VERDI[nt.dur || 'q'] || 1) * (nt.punkt ? 1.5 : 1);
+        const w = 30 + 26 * Math.min(b, 2.5);
+        xs.push(xx + 16); xx += w;
+        if (nt.strek) { strekX.push(xx - 4); xx += 14; }
+      });
+      o.width = Math.max(o.width || 0, xx + 8);
+    }
     const gap = o.gap || 62;
     const n = notes.length;
-    const W = Math.max(o.width || 0, x0 + Math.max(n, 1) * gap + 16);
+    const W = xs ? o.width : Math.max(o.width || 0, x0 + Math.max(n, 1) * gap + 16);
     const harEtikett = notes.some(function (x) { return x.label; });
-    const etikettH = harEtikett ? 32 : 0;
+    const harEtikett2 = notes.some(function (x) { return x.label2; });
+    const etikettH = (harEtikett ? 32 : 0) + (harEtikett2 ? 24 : 0);
     const Ht = (maxP - minP) * H + etikettH;
     const y = function (p) { return (maxP - p) * H; };
 
@@ -153,7 +170,16 @@ const Noter = (function () {
 
     if (forh) for (let i = 0; i < forh.antall; i++) tegnFortegn(svg, forh.type, forhStart + i * 15, y(forhPos(forh.type, i, clef)), '#2a2f3a');
 
-    function xAv(i) { return x0 + (i + 0.5) * (W - x0 - 10) / Math.max(n, 1); }
+    if (o.taktart) [o.taktart[0], o.taktart[1]].forEach(function (tall, k) {
+      const t = el('text', { x: taktX + 16, y: y(k === 0 ? 6 : 2) + 12, 'text-anchor': 'middle', 'font-family': 'Georgia, serif', 'font-weight': 'bold', 'font-size': 37, fill: '#2a2f3a' }, svg);
+      t.textContent = tall;
+    });
+    strekX.forEach(function (bx, k) {
+      el('line', { x1: bx, x2: bx, y1: y(8), y2: y(0), stroke: '#2a2f3a', 'stroke-width': 1.8 }, svg);
+      if (k === strekX.length - 1 && o.sluttstrek) el('line', { x1: bx + 5, x2: bx + 5, y1: y(8), y2: y(0), stroke: '#2a2f3a', 'stroke-width': 5 }, svg);
+    });
+
+    function xAv(i) { return xs ? xs[i] : x0 + (i + 0.5) * (W - x0 - 10) / Math.max(n, 1); }
 
     function tegnNote(g, x, pos, dur, farge, medHjelpelinjer) {
       g.style.color = farge || FARGE.normal;
@@ -187,11 +213,24 @@ const Noter = (function () {
     notes.forEach(function (nt, i) {
       const g = el('g', { class: 'note', 'data-i': i }, svg);
       const x = xAv(i);
-      tegnNote(g, x, nt.pos, nt.dur || 'q', FARGE[nt.tilstand] || FARGE.normal);
+      if (nt.pause) {
+        g.style.color = FARGE[nt.tilstand] || FARGE.normal;
+        const d = nt.dur || 'q';
+        if (d === 'w') el('rect', { x: x - 11, y: y(6), width: 22, height: 9, fill: 'currentColor' }, g);
+        else if (d === 'h') el('rect', { x: x - 11, y: y(4) - 9, width: 22, height: 9, fill: 'currentColor' }, g);
+        else if (typeof Rytme !== 'undefined' && Rytme.tegnPause) Rytme.tegnPause(g, x, y(4), d);
+      } else {
+        tegnNote(g, x, nt.pos, nt.dur || 'q', FARGE[nt.tilstand] || FARGE.normal);
+      }
+      if (nt.punkt) el('circle', { cx: x + 20, cy: y(nt.pause ? 5 : (erLinje(nt.pos) ? nt.pos + 1 : nt.pos)), r: 3, fill: 'currentColor' }, g);
       if (nt.fortegn) tegnFortegn(g, nt.fortegn, x - 25, y(nt.pos));
       if (nt.label) {
-        const t = el('text', { x: x, y: Ht - 8, 'text-anchor': 'middle', class: 'staff-notenavn' }, svg);
+        const t = el('text', { x: x, y: Ht - 8 - (harEtikett2 ? 24 : 0), 'text-anchor': 'middle', class: 'staff-notenavn' }, svg);
         t.textContent = nt.label;
+      }
+      if (nt.label2) {
+        const t = el('text', { x: x, y: Ht - 8, 'text-anchor': 'middle', class: 'staff-notenavn grep' }, svg);
+        t.textContent = nt.label2;
       }
       if (o.velg) {
         const hit = el('rect', { x: x - 26, y: y(nt.pos) - 20, width: 52, height: 40, fill: 'transparent', style: 'cursor:pointer' }, g);

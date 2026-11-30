@@ -705,5 +705,116 @@ const Rytme = (function () {
     return ut;
   };
 
-  return { render: render, mini: mini, spill: spill, stopp: stopp, fra: fra, lagTakt: lagTakt, lagRytme: lagRytme, slag: slag, navn: navn, planlegg: planlegg, kopi: kopi, VERDI: VERDI };
+  return { tegnPause: tegnPause, render: render, mini: mini, spill: spill, stopp: stopp, fra: fra, lagTakt: lagTakt, lagRytme: lagRytme, slag: slag, navn: navn, planlegg: planlegg, kopi: kopi, VERDI: VERDI };
+})();
+
+/* Dirigentslag: viser bevegelsen til dirigenten for 2/4, 3/4 og 4/4, sett fra plassen din i korpset. */
+(function () {
+  const $ = Oppgaver.$;
+  const NS = 'http://www.w3.org/2000/svg';
+  function el(n, a, f) { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (f) f.appendChild(e); return e; }
+  /* Treffpunkt for hvert slag (sett fra musikeren, speilvendt i forhold til dirigenten) */
+  const PUNKT = {
+    2: [[100, 132], [124, 44]],
+    3: [[100, 132], [42, 112], [112, 38]],
+    4: [[100, 132], [162, 110], [36, 108], [112, 38]]
+  };
+  function figur(slag, o) {
+    o = o || {};
+    const p = PUNKT[slag];
+    const svg = el('svg', { viewBox: '0 0 200 160', width: o.bredde || 200, height: (o.bredde || 200) * 0.8, role: 'img', 'aria-label': 'Dirigentslag i ' + slag + '-takt', class: 'dirigent' });
+    const defs = el('defs', {}, svg);
+    const mk = el('marker', { id: 'pil' + slag + (o.id || ''), viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs);
+    el('path', { d: 'M0,0 L10,5 L0,10 z', fill: '#8aa3ad' }, mk);
+    for (let i = 0; i < p.length; i++) {
+      const a = p[i], b = p[(i + 1) % p.length];
+      const kx = (a[0] + b[0]) / 2 + (i === p.length - 1 ? 18 : 0), ky = Math.min(a[1], b[1]) - (i === p.length - 1 ? 0 : 26);
+      el('path', { d: 'M' + a[0] + ',' + a[1] + ' Q' + kx + ',' + ky + ' ' + b[0] + ',' + b[1], fill: 'none', stroke: '#b9ccd3', 'stroke-width': 3, 'marker-end': 'url(#pil' + slag + (o.id || '') + ')' }, svg);
+    }
+    if (!o.utenTall) p.forEach(function (q, i) {
+      el('circle', { cx: q[0], cy: q[1], r: 11, fill: i === 0 ? '#e9a3b7' : '#e4eff2', stroke: i === 0 ? '#c9496f' : '#8aa3ad', 'stroke-width': 2 }, svg);
+      const t = el('text', { x: q[0], y: q[1] + 5, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#1f4a59' }, svg);
+      t.textContent = i + 1;
+    });
+    const prikk = el('circle', { cx: p[p.length - 1][0], cy: p[p.length - 1][1], r: 8, fill: '#2e6577', opacity: 0 }, svg);
+    return { svg: svg, prikk: prikk, punkt: p };
+  }
+
+  Oppgaver.Vis.dirigent = function (spec, boks) {
+    const rad = $('div', 'dirigentrad');
+    const figurer = [];
+    (spec.takter || [spec.takt || 4]).forEach(function (s, k) {
+      const f = $('div', 'dirigentfigur');
+      const fg = figur(s, { utenTall: spec.utenTall, id: '_' + k + '_' + Math.random().toString(36).slice(2, 6), bredde: spec.bredde });
+      f.appendChild(fg.svg);
+      if (!spec.skjulTittel) f.appendChild($('div', 'flere-tittel', s + '/4'));
+      const knapp = $('button', 'liten spill', '▶ Se dirigenten');
+      let gaar = false, tim = [];
+      function stopp() { gaar = false; tim.forEach(clearTimeout); tim = []; fg.prikk.setAttribute('opacity', 0); knapp.textContent = '▶ Se dirigenten'; }
+      knapp.onclick = function () {
+        if (gaar) { stopp(); return; }
+        gaar = true; knapp.textContent = '■ Stopp';
+        const ms = 60000 / (spec.bpm || 66);
+        const antall = s * (spec.runder || 3);
+        fg.prikk.setAttribute('opacity', 1);
+        function flytt(fra, til, varighet) {
+          const t0 = performance.now();
+          function steg(n) {
+            if (!gaar) return;
+            const u = Math.min(1, (n - t0) / varighet);
+            const e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+            fg.prikk.setAttribute('cx', fra[0] + (til[0] - fra[0]) * e);
+            fg.prikk.setAttribute('cy', fra[1] + (til[1] - fra[1]) * e);
+            if (u < 1) requestAnimationFrame(steg);
+          }
+          requestAnimationFrame(steg);
+        }
+        for (let i = 0; i <= antall; i++) {
+          tim.push(setTimeout(function () {
+            if (!gaar || !boks.isConnected) { stopp(); return; }
+            if (i === antall) { stopp(); return; }
+            const til = fg.punkt[i % s], fra = fg.punkt[(i + s - 1) % s];
+            flytt(fra, til, ms * 0.55);
+            setTimeout(function () { if (gaar) Lyd.metronom(null, i % s === 0); }, ms * 0.55);
+          }, i * ms));
+        }
+      };
+      f.appendChild(knapp);
+      rad.appendChild(f);
+      figurer.push(fg);
+    });
+    boks.appendChild(rad);
+  };
+
+  const G = Oppgaver.Gen;
+  /* Hvilket slag viser dirigenten? */
+  G.dirigentSlag = function (n) {
+    const sett = [
+      { spm: 'Dirigentens hånd går <b>rett ned</b>. Hvilket slag er det?', valg: ['Slag 1', 'Slag 2', 'Det siste slaget'], riktig: 0, forkl: 'Slag 1 går alltid rett ned, uansett taktart. Derfor ser du lett hvor takten begynner.' },
+      { spm: 'I 4/4 går dirigentens hånd <b>opp</b>. Hvilket slag er det?', valg: ['Slag 1', 'Slag 2', 'Slag 3', 'Slag 4'], riktig: 3, forkl: 'Det siste slaget går alltid opp. I 4/4 er det slag 4, og så kommer slag 1 rett ned igjen.' },
+      { spm: 'I 3/4 går dirigentens hånd <b>opp</b>. Hvilket slag er det?', valg: ['Slag 1', 'Slag 2', 'Slag 3'], riktig: 2, forkl: 'Det siste slaget går alltid opp. I 3/4 er det slag 3.' },
+      { spm: 'Du har pause og teller. Dirigenten slår <b>opp</b>. Hva skjer nå?', valg: ['Slag 1 kommer straks', 'Stykket er ferdig', 'Du skal spille sterkere'], riktig: 0, forkl: 'Opp er siste slag i takten. Neste slag er slag 1 i en ny takt.' }
+    ];
+    return Oppgaver.blande(sett).slice(0, n).map(function (s) {
+      return {
+        type: 'valg', spm: s.spm, valg: s.valg, riktig: s.riktig, bland: false,
+        visuell: { type: 'dirigent', takter: [4, 3], bredde: 170 },
+        hint: 'Første slag går alltid ned, siste slag går alltid opp.', forklaring: s.forkl
+      };
+    });
+  };
+  /* Se dirigenten uten tall: hvilken taktart? */
+  G.dirigentTaktart = function (n) {
+    const ut = [];
+    Oppgaver.blande([2, 3, 4, 3, 4]).slice(0, n).forEach(function (s) {
+      ut.push({
+        type: 'valg', spm: 'Trykk «Se dirigenten» og tell slagene. Hvilken taktart slår dirigenten?',
+        visuell: { type: 'dirigent', takt: s, utenTall: true, skjulTittel: true, bpm: 72 },
+        valg: ['2/4', '3/4', '4/4'], riktig: s - 2, bland: false,
+        hint: 'Tell fra hånden går ned (slag 1) til den går ned igjen.',
+        forklaring: 'Det var ' + s + ' slag før hånden gikk ned igjen, altså ' + s + '/4.'
+      });
+    });
+    return ut;
+  };
 })();

@@ -6,7 +6,7 @@ const Leksjoner = (function () {
     { nr: 1, tittel: 'Grunnlaget', tekst: 'Tonehøyde, notelinjer, nøkkelen, notenavn og ventiltall' },
     { nr: 2, tittel: 'Rytme', tekst: 'Puls, noteverdier, pauser og taktarter' },
     { nr: 3, tittel: 'Toner og fortegn', tekst: 'Hele og halve toner, kryss og b, toneart' },
-    { nr: 4, tittel: 'Instrumentet ditt', tekst: 'Ventilgrep og barytonens omfang' },
+    { nr: 4, tittel: 'Les og spill', tekst: 'Melodier med tonehøyde og rytme sammen, alle ventilgrep og barytonens omfang' },
     { nr: 5, tittel: 'Korpsspråk og lesing', tekst: 'Gjentakelser, dynamikk, tempo og lesing av melodier' }
   ];
 
@@ -17,9 +17,9 @@ const Leksjoner = (function () {
     [7, 2, 'Puls og slag'], [8, 2, 'Noteverdier'], [9, 2, 'Pauser'], [10, 2, 'Takt og taktart'],
     [11, 2, 'Punktert note og bindebue'], [12, 2, 'Rytmelek'],
     [13, 3, 'Hele og halve toner'], [14, 3, 'Fortegn'], [15, 3, 'Toneart og forhåndstegn'],
-    [16, 4, 'Alle ventilgrep'], [17, 4, 'Barytonens omfang'],
+    [16, 4, 'Les og spill melodier'], [17, 4, 'Alle ventilgrep og barytonens omfang'],
     [18, 5, 'Repetisjoner og hopptegn'], [19, 5, 'Dynamikk, tempo og artikulasjon'],
-    [20, 5, 'Lese korte melodier'], [21, 5, 'Avsluttende prøve']
+    [20, 5, 'Lese en korpsstemme'], [21, 5, 'Avsluttende prøve']
   ].map(function (p) { return { nr: p[0], del: p[1], tittel: p[2] }; });
 
   return {
