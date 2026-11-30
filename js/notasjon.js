@@ -43,6 +43,45 @@ const Noter = (function () {
   function referansePos(clef) { return clef === 'F' ? 6 : 2; }   // linja nøkkelen markerer
   function referanseBokstav(clef) { return clef === 'F' ? 'F' : 'G'; }
 
+  /* ---------------- Fortegn og forhåndstegn ---------------- */
+  const FORH_G = { '#': [8, 5, 9, 6, 3, 7, 4], 'b': [4, 7, 3, 6, 2, 5, 1] };   // posisjoner i G-nøkkel
+  const FORH_REKKE = { '#': ['F', 'C', 'G', 'D', 'A', 'E', 'H'], 'b': ['H', 'E', 'A', 'D', 'G', 'C', 'F'] };
+  function forhPos(type, i, clef) { return FORH_G[type][i] - (clef === 'F' ? 2 : 0); }
+  /* Hvor mange halvtoner forhåndstegnet flytter en bokstav (+1, -1 eller 0) */
+  function forhEffekt(bokst, forh) {
+    if (!forh || !forh.antall) return 0;
+    const i = FORH_REKKE[forh.type].indexOf(bokst);
+    return (i >= 0 && i < forh.antall) ? (forh.type === '#' ? 1 : -1) : 0;
+  }
+  /* Faktisk tonehøyde for en note med eget fortegn (#, b, n) og/eller forhåndstegn */
+  function noteMidi(nt, clef, forh) {
+    let a;
+    if (nt.fortegn === '#') a = 1;
+    else if (nt.fortegn === 'b') a = -1;
+    else if (nt.fortegn === 'n') a = 0;
+    else a = forhEffekt(bokstav(nt.pos, clef), forh);
+    return posMidi(nt.pos, clef) + a;
+  }
+  /* Tegner fortegn med senter i (x, y) */
+  function tegnFortegn(forelder, type, x, y, farge) {
+    const g = el('g', { transform: 'translate(' + x + ',' + y + ')', stroke: farge || 'currentColor', fill: 'none', 'stroke-linecap': 'round', class: 'fortegn' }, forelder);
+    if (type === '#') {
+      el('line', { x1: -3.6, x2: -3.6, y1: -15, y2: 12, 'stroke-width': 1.7 }, g);
+      el('line', { x1: 3.6, x2: 3.6, y1: -12, y2: 15, 'stroke-width': 1.7 }, g);
+      el('line', { x1: -7.5, x2: 7.5, y1: -2.5, y2: -6.5, 'stroke-width': 3.6 }, g);
+      el('line', { x1: -7.5, x2: 7.5, y1: 6.5, y2: 2.5, 'stroke-width': 3.6 }, g);
+    } else if (type === 'b') {
+      el('line', { x1: -4, x2: -4, y1: -22, y2: 9, 'stroke-width': 1.9 }, g);
+      el('path', { d: 'M-4,9 C 6,3 11,-3 6,-8 C 3,-10.5 -1,-8.5 -4,-3.5', 'stroke-width': 2.3 }, g);
+    } else {
+      el('line', { x1: -4, x2: -4, y1: -15, y2: 5, 'stroke-width': 1.7 }, g);
+      el('line', { x1: 4, x2: 4, y1: -5, y2: 15, 'stroke-width': 1.7 }, g);
+      el('line', { x1: -4, x2: 4, y1: -1.2, y2: -4.2, 'stroke-width': 3.2 }, g);
+      el('line', { x1: -4, x2: 4, y1: 7, y2: 4, 'stroke-width': 3.2 }, g);
+    }
+    return g;
+  }
+
   /* ---------------- Notesystem ---------------- */
   function renderStaff(o) {
     o = o || {};
@@ -58,9 +97,12 @@ const Noter = (function () {
       }
     });
     const visKlav = o.klav !== false;
+    const forh = (o.forh && o.forh.antall) ? o.forh : null;
+    if (forh) for (let i = 0; i < forh.antall; i++) { const fp = forhPos(forh.type, i, clef); minP = Math.min(minP, fp - 1); maxP = Math.max(maxP, fp + 1); }
     if (visKlav && clef === 'G') { minP = Math.min(minP, -3.3); maxP = Math.max(maxP, 11.4); }
     minP -= 1; maxP += 1;
-    const x0 = visKlav ? 112 : 36;
+    const forhStart = visKlav ? 74 : 22;
+    const x0 = Math.max(visKlav ? 112 : 36, forh ? forhStart + forh.antall * 15 + 30 : 0);
     const gap = o.gap || 62;
     const n = notes.length;
     const W = Math.max(o.width || 0, x0 + Math.max(n, 1) * gap + 16);
@@ -109,6 +151,8 @@ const Noter = (function () {
       }
     }
 
+    if (forh) for (let i = 0; i < forh.antall; i++) tegnFortegn(svg, forh.type, forhStart + i * 15, y(forhPos(forh.type, i, clef)), '#2a2f3a');
+
     function xAv(i) { return x0 + (i + 0.5) * (W - x0 - 10) / Math.max(n, 1); }
 
     function tegnNote(g, x, pos, dur, farge, medHjelpelinjer) {
@@ -144,6 +188,7 @@ const Noter = (function () {
       const g = el('g', { class: 'note', 'data-i': i }, svg);
       const x = xAv(i);
       tegnNote(g, x, nt.pos, nt.dur || 'q', FARGE[nt.tilstand] || FARGE.normal);
+      if (nt.fortegn) tegnFortegn(g, nt.fortegn, x - 25, y(nt.pos));
       if (nt.label) {
         const t = el('text', { x: x, y: Ht - 8, 'text-anchor': 'middle', class: 'staff-notenavn' }, svg);
         t.textContent = nt.label;
@@ -208,6 +253,6 @@ const Noter = (function () {
     posTilTone: posTilTone, toneTilPos: toneTilPos, midi: midi, posMidi: posMidi,
     bokstav: bokstav, erLinje: erLinje, posNavn: posNavn, antallHjelpelinjer: antallHjelpelinjer,
     nokkelNavn: nokkelNavn, referansePos: referansePos, referanseBokstav: referanseBokstav,
-    renderStaff: renderStaff, el: el
+    renderStaff: renderStaff, el: el, noteMidi: noteMidi, forhEffekt: forhEffekt, forhPos: forhPos, FORH_REKKE: FORH_REKKE, tegnFortegn: tegnFortegn
   };
 })();

@@ -34,13 +34,13 @@ const Oppgaver = (function () {
       const noter = (spec.noter || []).map(function (n) { return Object.assign({}, n); });
       const st = Noter.renderStaff({
         clef: clef, notes: noter, markerLinjer: spec.markerLinjer, posEtiketter: spec.posEtiketter,
-        klav: spec.klav, width: spec.bredde, skala: spec.skala, gap: spec.gap, range: spec.omraade, alt: spec.alt
+        klav: spec.klav, forh: spec.forh, width: spec.bredde, skala: spec.skala, gap: spec.gap, range: spec.omraade, alt: spec.alt
       });
       boks.appendChild(st.el);
       if (spec.spill && noter.length) {
         const knapp = $('button', 'liten spill', '▶ Spill av');
         knapp.onclick = function () {
-          const midier = noter.map(function (n) { return Noter.posMidi(n.pos, clef); });
+          const midier = noter.map(function (n) { return Noter.noteMidi(n, clef, spec.forh); });
           Lyd.rekke(midier, {
             steg: spec.steg || 0.55, notesystem: true,
             paaTone: function (i) {
