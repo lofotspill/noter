@@ -32,11 +32,25 @@ const Oppgaver = (function () {
     const boks = $('div', 'visuell');
     if (spec.type === 'noter') {
       const noter = (spec.noter || []).map(function (n) { return Object.assign({}, n); });
-      const st = Noter.renderStaff({
-        clef: clef, notes: noter, markerLinjer: spec.markerLinjer, posEtiketter: spec.posEtiketter,
-        klav: spec.klav, forh: spec.forh, width: spec.bredde, skala: spec.skala, gap: spec.gap, range: spec.omraade, alt: spec.alt
+      /* På smal skjerm deles lange rekker med notenavn i to linjer, så navnene blir lesbare */
+      const smal = typeof window !== 'undefined' && window.innerWidth < 560;
+      const del = smal && noter.length > 6 && noter.some(function (n) { return n.label; }) && !spec.posEtiketter;
+      const biter = [];
+      if (del) { const h = Math.ceil(noter.length / 2); biter.push(noter.slice(0, h), noter.slice(h)); }
+      else biter.push(noter);
+      const kart = [];
+      let start = 0;
+      biter.forEach(function (bit) {
+        const s1 = Noter.renderStaff({
+          clef: clef, notes: bit, markerLinjer: spec.markerLinjer, posEtiketter: spec.posEtiketter,
+          klav: spec.klav, forh: spec.forh, width: del ? null : spec.bredde, skala: del ? 1.2 : spec.skala, gap: del ? 60 : spec.gap, range: spec.omraade || (del ? [Math.min.apply(null, noter.map(function (n) { return n.pos; })), Math.max.apply(null, noter.map(function (n) { return n.pos; }))] : null), alt: spec.alt
+        });
+        if (del) s1.el.classList.add('melodilinje');
+        boks.appendChild(s1.el);
+        bit.forEach(function (n, k) { kart[start + k] = { st: s1, k: k }; });
+        start += bit.length;
       });
-      boks.appendChild(st.el);
+      const st = { settNote: function (i, t) { const m = kart[i]; if (m) m.st.settNote(m.k, t); } };
       if (spec.spill && noter.length) {
         const knapp = $('button', 'liten spill', '▶ Spill av');
         knapp.onclick = function () {

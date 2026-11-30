@@ -227,6 +227,7 @@
     };
     rad.appendChild(prov);
     kort.appendChild(rad);
+    kort.appendChild($('div', 'smaa', 'Hører du ingenting på iPhone eller iPad? Sjekk at lydbryteren på siden av telefonen ikke står på stille. Den demper lyden fra nettsider.'));
     app.appendChild(kort);
 
     if (!forste) {
@@ -508,8 +509,28 @@
     ['Nøkkel', 'Tegnet helt til venstre som sier hvilken tone en bestemt linje har. G-nøkkel og F-nøkkel er vanligst.'],
     ['Hjelpelinje', 'Kort linje over eller under notesystemet for toner som ligger utenfor de fem linjene.'],
     ['Oktav', 'Avstanden fra en tone til neste tone med samme navn, åtte trinn i rekken C D E F G A H C.'],
-    ['Midtre C', 'C-en som ligger midt mellom de to nøklene. Den står på hjelpelinje under G-nøkkelen og over F-nøkkelen.']
+    ['Midtre C', 'C-en som ligger midt mellom de to nøklene. Den står på hjelpelinje under G-nøkkelen og over F-nøkkelen.'],
+    ['Puls', 'Det jevne grunnslaget i musikken, det du tramper eller nikker til.'],
+    ['Tempo', 'Hvor raskt pulsen går, målt i slag per minutt.'],
+    ['Takt', 'En gruppe slag. Takter skilles med taktstreker.'],
+    ['Taktstrek', 'Loddrett strek mellom to takter. En tykk dobbeltstrek viser slutten.'],
+    ['Taktart', 'De to tallene først på linjen. Det øverste sier hvor mange slag det er i hver takt.'],
+    ['Noteverdi', 'Hvor lenge en tone varer: helnote 4 slag, halvnote 2, kvartnote 1, åttedelsnote ½.'],
+    ['Pause', 'Tegn for stillhet med en bestemt lengde. Pauser telles som noter.'],
+    ['Punktert note', 'En note med prikk bak varer halvparten så lenge til.'],
+    ['Bindebue', 'Bue mellom to noter på samme tone. Du spiller én lang tone, uten ny ansats.'],
+    ['Innsats', 'Når du skal begynne å spille. Dirigenten løfter hånden (siste slag) før første tone.'],
+    ['Halv tone', 'Den minste avstanden mellom to toner. Ventil 2 senker en halv tone.'],
+    ['Hel tone', 'To halve toner. Ventil 1 senker en hel tone.'],
+    ['Fortegn', 'Tegn foran en note som endrer den en halv tone: kryss, b eller naturell.'],
+    ['Kryss', 'Fortegnet # som hever tonen en halv tone. Navnet får endelsen -is (Fis).'],
+    ['B (fortegn)', 'Fortegnet som senker tonen en halv tone. Navnet får endelsen -es (Ges). Tonen H med b heter B.'],
+    ['Naturell', 'Fortegn som opphever et kryss eller b, så tonen blir vanlig igjen.'],
+    ['Forhåndstegn', 'Kryss eller b rett etter nøkkelen. De gjelder alle toner med det navnet, hele stykket.'],
+    ['Toneart', 'Hvilken tone stykket hviler på, for eksempel C-dur eller B-dur. Forhåndstegnene viser den.'],
+    ['Klingende', 'Tonen slik den faktisk høres. En B-stemt baryton i G-nøkkel klinger lavere enn notene står.']
   ];
+  ORDLISTE.sort(function (a, b) { return a[0].localeCompare(b[0], 'nb'); });
   function visTeori() {
     rydd(); settNav('teori');
     const c = ctx();

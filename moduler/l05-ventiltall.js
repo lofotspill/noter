@@ -12,7 +12,7 @@ Leksjoner.registrer({
 
     // tonene på de fem linjene og fire mellomrommene, med grep
     const paaSystem = [];
-    for (let p = 0; p <= 8; p++) paaSystem.push({ pos: p, label: Noter.bokstav(p, clef) + ' ' + Ventil.grepPos(p, clef) });
+    for (let p = 0; p <= 8; p++) paaSystem.push({ pos: p, label: Noter.bokstav(p, clef), label2: Ventil.grepPos(p, clef) });
 
     // en gruppe toner med samme grep (helst tre)
     let samme = [], sammeGrep = '0';

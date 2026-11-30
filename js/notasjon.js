@@ -59,6 +59,8 @@ const Noter = (function () {
     if (nt.fortegn === '#') a = 1;
     else if (nt.fortegn === 'b') a = -1;
     else if (nt.fortegn === 'n') a = 0;
+    else if (nt.klinger === '#') a = 1;
+    else if (nt.klinger === 'b') a = -1;
     else a = forhEffekt(bokstav(nt.pos, clef), forh);
     return posMidi(nt.pos, clef) + a;
   }
@@ -124,7 +126,7 @@ const Noter = (function () {
     const W = xs ? o.width : Math.max(o.width || 0, x0 + Math.max(n, 1) * gap + 16);
     const harEtikett = notes.some(function (x) { return x.label; });
     const harEtikett2 = notes.some(function (x) { return x.label2; });
-    const etikettH = (harEtikett ? 32 : 0) + (harEtikett2 ? 24 : 0);
+    const etikettH = (harEtikett ? 34 : 0) + (harEtikett2 ? 30 : 0);
     const Ht = (maxP - minP) * H + etikettH;
     const y = function (p) { return (maxP - p) * H; };
 
@@ -225,7 +227,7 @@ const Noter = (function () {
       if (nt.punkt) el('circle', { cx: x + 20, cy: y(nt.pause ? 5 : (erLinje(nt.pos) ? nt.pos + 1 : nt.pos)), r: 3, fill: 'currentColor' }, g);
       if (nt.fortegn) tegnFortegn(g, nt.fortegn, x - 25, y(nt.pos));
       if (nt.label) {
-        const t = el('text', { x: x, y: Ht - 8 - (harEtikett2 ? 24 : 0), 'text-anchor': 'middle', class: 'staff-notenavn' }, svg);
+        const t = el('text', { x: x, y: Ht - 8 - (harEtikett2 ? 30 : 0), 'text-anchor': 'middle', class: 'staff-notenavn' }, svg);
         t.textContent = nt.label;
       }
       if (nt.label2) {

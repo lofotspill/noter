@@ -225,7 +225,8 @@ table.grepTabell { width: auto; min-width: 260px; }
 .tonestige .ts.nat { height: 76px; background: var(--hav-l); color: var(--hav-m); border: 2px solid #b9d3db; font-size: 1.05rem; }
 .tonestige .ts.mel { height: 52px; background: var(--rosa-l); color: #8a3350; border: 2px solid #f0c3d0; font-size: .72rem; line-height: 1.15; }
 .tonestige .ts.pstart, .tonestige .ts.pslutt { border-color: var(--feil); }
-.tonestige .ts.pstart::after { content: 'halv tone'; position: absolute; top: 100%; left: 50%; margin-top: 6px; transform: translateX(0); width: 80px; text-align: center; font-size: .78rem; color: var(--feil); font-weight: 700; margin-left: -4px; }
+.tonestige .ts.pstart::after { content: 'halv tone'; position: absolute; top: 100%; left: 100%; margin-top: 6px; transform: translateX(-50%); width: 64px; text-align: center; font-size: .74rem; line-height: 1.1; color: var(--feil); font-weight: 700; }
+@media (max-width: 560px) { .tonestige { gap: 2px; } .tonestige .ts.nat { font-size: .9rem; } .tonestige .ts.mel { font-size: .6rem; } }
 .halvtabell th, .halvtabell td { padding: 4px 6px; text-align: center; font-size: .9rem; }
 .halvtabell th.halv, .halvtabell td.halv { background: var(--rosa-l); }
 .tabellramme { overflow-x: auto; }
@@ -244,3 +245,5 @@ table.grepTabell { width: auto; min-width: 260px; }
 /* Dirigent */
 .dirigentrad { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; }
 .dirigentfigur { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+@media (max-width: 560px) { .halvtabell th, .halvtabell td { padding: 3px 4px; font-size: .8rem; } }
+@media (max-width: 560px) { .staff-notenavn { font-size: 19px; } .melodilinje .staff-notenavn { font-size: 26px; } }

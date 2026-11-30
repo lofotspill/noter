@@ -10,7 +10,7 @@ Leksjoner.registrer({
     function blandet(lister) { return Oppgaver.blande([].concat.apply([], lister)); }
     const clef = c.clef;
     function posAv(l) { for (let p = 1; p <= 7; p++) if (Noter.bokstav(p, clef) === l) return p; return 2; }
-    const pF = posAv('F'), pD = posAv('D'), pE = posAv('E'), pA = posAv('A');
+    const pG = posAv('G'), pF = posAv('F'), pD = posAv('D'), pE = posAv('E'), pA = posAv('A');
 
     return {
       steg: [
@@ -20,8 +20,9 @@ Leksjoner.registrer({
             '<p>I forrige leksjon så du de små rosa tonene mellom de vanlige. I noter skriver vi dem med et lite tegn foran notehodet, et <span class="begrep">fortegn</span>. Notehodet står på samme plass som den vanlige tonen, men fortegnet endrer den:</p>' +
             '<ul><li><b>Kryss</b> (#) hever tonen en halv tone.</li><li><b>B</b> senker tonen en halv tone.</li><li><b>Naturell</b> opphever et kryss eller b, så tonen blir vanlig igjen.</li></ul>',
           visuelle: [{ type: 'noter', noter: [
-            { pos: pF, label: 'F' }, { pos: pF, fortegn: '#', label: 'F med kryss' }, { pos: pF, fortegn: 'b', label: 'F med b' }
-          ], bredde: 440, gap: 100, spill: true, steg: 0.9 }]
+            { pos: pG, label: 'G' }, { pos: pG, fortegn: '#', label: 'Gis' }, { pos: pG, fortegn: 'b', label: 'Ges' }
+          ], bredde: 440, gap: 100, spill: true, steg: 0.9 }],
+          etter: '<p class="dempet">G med kryss heter Gis, og G med b heter Ges. Mer om navnene på neste side.</p>'
         },
         {
           type: 'info', tittel: 'Navnene',
@@ -48,7 +49,7 @@ Leksjoner.registrer({
             '<p>Et fortegn gjelder <b>ut takten</b>. Står det et kryss foran en F, er alle F-er på samme plass resten av takten også Fis, selv om det ikke står kryss foran dem. Ved neste taktstrek er det borte.</p>' +
             '<p>Vil komponisten ha vanlig F igjen midt i takten, skriver han en <b>naturell</b> foran.</p>',
           visuelle: [{ type: 'noter', noter: [
-            { pos: pF, fortegn: '#', label: 'Fis' }, { pos: pF, label: 'Fis (samme takt)' }, { pos: pF, fortegn: 'n', label: 'F' }
+            { pos: pF, fortegn: '#', label: 'Fis' }, { pos: pF, klinger: '#', label: 'Fis (samme takt)' }, { pos: pF, fortegn: 'n', label: 'F' }
           ], bredde: 480, gap: 110, spill: true, steg: 0.9 }]
         },
         {

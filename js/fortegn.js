@@ -50,9 +50,14 @@ const Fortegn = (function () {
   function liten(spec) { return Object.assign({ bredde: 300 }, spec); }
 
   /* Hjelp: velg én blant en mengde med unike tekster, fyll opp med reserver */
+  /* Navn som ikke er lært i kurset (Eis, His, Fes, Ces) brukes aldri som svaralternativ */
+  const ULAERT = ['Eis', 'His', 'Fes', 'Ces'];
+  const RESERVE = ['C', 'D', 'E', 'F', 'G', 'A', 'H', 'Cis', 'Fis', 'Gis', 'Es', 'As', 'B'];
+  function enharm(a, b) { return [['Cis', 'Des'], ['Dis', 'Es'], ['Fis', 'Ges'], ['Gis', 'As'], ['Ais', 'B']].some(function (p) { return (p[0] === a && p[1] === b) || (p[1] === a && p[0] === b); }); }
   function fyllValg(riktig, kandidater, antall) {
     const ut = [riktig];
-    blande(kandidater).forEach(function (k) { if (ut.length < antall && ut.indexOf(k) < 0) ut.push(k); });
+    blande(kandidater).forEach(function (k) { if (ut.length < antall && ut.indexOf(k) < 0 && ULAERT.indexOf(k) < 0) ut.push(k); });
+    if (ut.length < antall && RESERVE.indexOf(riktig) >= 0) blande(RESERVE).forEach(function (k) { if (ut.length < antall && ut.indexOf(k) < 0 && !enharm(k, riktig)) ut.push(k); });
     return blande(ut);
   }
 
@@ -430,7 +435,7 @@ const Fortegn = (function () {
     function tegn(type) {
       felt.innerHTML = '';
       const alle = noterFor(clef, type === 'nat' ? null : type);
-      const per = spec.perLinje || 8;
+      const per = spec.perLinje || (window.innerWidth < 560 ? 5 : 8);
       for (let i = 0; i < alle.length; i += per) {
         const st = Noter.renderStaff({ clef: clef, notes: alle.slice(i, i + per), gap: 66, width: 112 + per * 66 + 16, range: [-1, 9] });
         st.el.classList.add('melodilinje');
