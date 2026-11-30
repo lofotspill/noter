@@ -1,6 +1,6 @@
-/* Leksjon 5 – Hjelpelinjer og utvidet register */
+/* Leksjon 6 – Hjelpelinjer og utvidet register */
 Leksjoner.registrer({
-  nr: 5, del: 1,
+  nr: 6, del: 1,
   tittel: 'Hjelpelinjer og utvidet register',
   kort: 'Toner over og under notesystemet, og midtre C',
   min: 12,
@@ -45,7 +45,8 @@ Leksjoner.registrer({
         {
           type: 'info', tittel: 'Midtre C',
           html:
-            '<p>Et viktig holdepunkt er <b>midtre C</b>. Den står på første hjelpelinje <b>under</b> G-nøkkelens system, og på første hjelpelinje <b>over</b> F-nøkkelens system. Det er samme tone – midt mellom de to nøklene, som om systemene møtes i C.</p>',
+            '<p>Et viktig holdepunkt er <b>midtre C</b>. Den står på første hjelpelinje <b>under</b> G-nøkkelens system, og på første hjelpelinje <b>over</b> F-nøkkelens system. Det er samme tone – midt mellom de to nøklene, som om systemene møtes i C.</p>' +
+            (c.clef === 'G' ? '<div class="merk rosa"><b>På barytonen:</b> midtre C (første hjelpelinje under systemet) spilles med <b>grep 0</b> – ingen ventiler. Det er en av de første tonene mange lærer. Lenger ned følger D = 13, H = 2, A = 12 og G = 13.</div>' : ''),
           visuelle: [{ type: 'flere', liste: [
             { type: 'noter', tittel: 'G-nøkkel', nokkel: 'G', noter: [{ pos: -2, label: 'C' }], spill: true, bredde: 300 },
             { type: 'noter', tittel: 'F-nøkkel', nokkel: 'F', noter: [{ pos: 10, label: 'C' }], spill: true, bredde: 300 }
@@ -68,7 +69,7 @@ Leksjoner.registrer({
         {
           type: 'ovelse', modus: 'veiledet', tittel: 'Hjelpelinjer: veiledet',
           intro: '<p>Først bare første hjelpelinje og plassene ved siden av. Du får hint som viser veien fra nærmeste fastpunkt.</p>',
-          oppgaver: [].concat(navnNaer(3), [midtreC()], G.plasser(1, c.clef, -2, 10))
+          oppgaver: [].concat(navnNaer(3), [midtreC()], G.noteGrep(2, c.clef, -2, 10), G.plasser(1, c.clef, -2, 10))
         },
         {
           type: 'info', tittel: 'Enda lenger ut',
@@ -80,16 +81,16 @@ Leksjoner.registrer({
         {
           type: 'ovelse', modus: 'veiledet', tittel: 'Hjelpelinjer: lenger ut',
           intro: '<p>Nå også de ytterste plassene. Du får fortsatt hint.</p>',
-          oppgaver: [].concat(G.hjelpelinjer(1), navnUtenfor(3), G.plasser(2, c.clef, -4, 12))
+          oppgaver: [].concat(G.hjelpelinjer(1), navnUtenfor(2), G.noteGrep(2, c.clef, -4, 12), G.plasser(2, c.clef, -4, 12))
         },
         {
           type: 'ovelse', modus: 'selvstendig', tittel: 'Hjelpelinjer: alene',
           intro: '<p>Uten hint. Telle fra øverste eller nederste linje om du må.</p>',
-          oppgaver: blandet([navnUtenfor(4), G.plasser(3, c.clef, -4, 12), [midtreC()]])
+          oppgaver: blandet([navnUtenfor(3), G.noteGrep(3, c.clef, -4, 12), G.plasser(3, c.clef, -4, 12), [midtreC()]])
         },
         {
           type: 'test', tittel: 'Mini-test: hjelpelinjer', bestaatt: 0.75,
-          oppgaver: blandet([navnUtenfor(5), G.plasser(3, c.clef, -4, 12), G.hjelpelinjer(1), [midtreC()]])
+          oppgaver: blandet([navnUtenfor(3), G.noteGrep(3, c.clef, -4, 12), G.plasser(3, c.clef, -4, 12), G.hjelpelinjer(1), [midtreC()]])
         }
       ]
     };

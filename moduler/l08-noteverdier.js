@@ -1,6 +1,6 @@
-/* Leksjon 7 – Noteverdier */
+/* Leksjon 8 – Noteverdier */
 Leksjoner.registrer({
-  nr: 7, del: 2,
+  nr: 8, del: 2,
   tittel: 'Noteverdier',
   kort: 'Hel, halv, kvart og åttedels note – hvor lenge en tone varer',
   min: 12,

@@ -1,6 +1,6 @@
-/* Leksjon 9 – Takt og taktart */
+/* Leksjon 10 – Takt og taktart */
 Leksjoner.registrer({
-  nr: 9, del: 2,
+  nr: 10, del: 2,
   tittel: 'Takt og taktart',
   kort: 'Taktstreker, taktart og hvordan slagene deles i grupper',
   min: 12,

@@ -1,6 +1,6 @@
-/* Leksjon 11 – Rytmelek */
+/* Leksjon 12 – Rytmelek */
 Leksjoner.registrer({
-  nr: 11, del: 2,
+  nr: 12, del: 2,
   tittel: 'Rytmelek',
   kort: 'Alt fra del 2 samlet: lese, høre og trykke rytmer',
   min: 14,

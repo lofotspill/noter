@@ -1,6 +1,6 @@
-/* Leksjon 8 – Pauser */
+/* Leksjon 9 – Pauser */
 Leksjoner.registrer({
-  nr: 8, del: 2,
+  nr: 9, del: 2,
   tittel: 'Pauser',
   kort: 'Stillhet som også skal telles',
   min: 10,

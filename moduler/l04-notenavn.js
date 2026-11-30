@@ -54,7 +54,7 @@ Leksjoner.registrer({
           type: 'info', tittel: 'Oktaver: samme navn, høyere tone',
           html:
             '<p>Når rekken starter på nytt, har tonen <b>samme navn</b> – men klinger en <span class="begrep">oktav</span> høyere. Du hører at de er «samme tone» i to høyder. I notesystemet er det åtte trinn mellom dem. Under ser du to C-er med en oktav imellom. Trykk «Spill av».</p>' +
-            '<p>På messinginstrumenter som barytonen kan flere toner med samme navn og ulik høyde ofte spilles med <b>samme ventilgrep</b> – det er leppespenning og luft som avgjør hvilken som kommer ut. Det kommer vi tilbake til i del 4.</p>',
+            '<p>På messinginstrumenter som barytonen kan flere toner med samme navn og ulik høyde ofte spilles med <b>samme ventilgrep</b> – det er leppespenning og luft som avgjør hvilken som kommer ut. Det ser du tydelig i leksjon 5, der vi kobler notene til ventiltallene dine.</p>',
           visuelle: [{ type: 'noter', noter: [{ pos: cLav, label: 'C' }, { pos: cHoy, label: 'C' }], spill: true, bredde: 340, steg: 0.9 }]
         },
         {

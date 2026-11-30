@@ -209,3 +209,12 @@ details[open] summary { margin-bottom: 10px; }
 .vb-celle svg { height: 66px; width: auto; max-width: 100%; }
 .vb-celle.spiller { background: var(--rosa); }
 @media (max-width: 520px) { .vb-rad { grid-template-columns: 82px 1fr; } .vb-navn { font-size: .82rem; } }
+
+/* ---------- Ventilgrep ---------- */
+.ventilrad { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 18px; margin: 8px 0; }
+.ventilfigur { background: #fff; border: 2px solid var(--linje); border-radius: 14px; padding: 6px 8px 2px; }
+.grepTabell { border-collapse: collapse; margin: 6px 0 12px; }
+.grepTabell th, .grepTabell td { border: 1px solid var(--linje); padding: 4px 12px; text-align: left; }
+.grepTabell th { background: var(--hav-l); color: var(--hav-m); }
+.grepTabell small { color: var(--dempet); }
+table.grepTabell { width: auto; min-width: 260px; }

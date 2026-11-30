@@ -198,7 +198,7 @@
     klLab.style.marginTop = '10px';
     const kl = $('input'); kl.type = 'checkbox'; kl.checked = !!p.klingende;
     klLab.appendChild(kl);
-    klLab.appendChild($('span', '', '<b>Spill av klingende tone</b><small>Gjelder G-nøkkel: en B-stemt baryton klinger en none (14 halvtoner) lavere enn notene står. Slått av spilles tonen slik den står skrevet – enklest å begynne med.</small>'));
+    klLab.appendChild($('span', '', '<b>Spill av klingende tone</b><small>Gjelder G-nøkkel: en B-stemt baryton klinger en none (14 halvtoner) lavere enn notene står. Slått på høres tonene slik barytonen din faktisk låter. Hvis dype toner er vanskelige å høre på høyttaleren, kan du slå den av – da spilles tonen slik den står skrevet.</small>'));
     kl.onchange = function () { klLab.classList.toggle('valgt', kl.checked); };
     kort.appendChild(klLab);
 
@@ -505,6 +505,7 @@
 
   /* ---------- Teori ---------- */
   const ORDLISTE = [
+    ['Ventilgrep', 'Tall som 0, 1, 2, 12, 13, 23, 123 som sier hvilke ventiler du trykker ned.'],
     ['Notesystem', 'Fem linjer og fire mellomrom som noter skrives på. Du teller alltid nedenfra.'],
     ['Notehode', 'Den runde delen av en note. Plasseringen i notesystemet viser tonehøyden.'],
     ['Notehals', 'Strekene som går opp eller ned fra notehodet.'],

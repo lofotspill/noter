@@ -4,7 +4,7 @@ const Lagring = (function () {
 
   function standard() {
     return {
-      profil: { navn: '', nokkel: null, klingende: false, ventiler: 3, lyd: true, laasOpp: false },
+      profil: { navn: '', nokkel: null, klingende: true, ventiler: 3, lyd: true, laasOpp: false },
       fremdrift: {},   // id -> {ferdig, stjerner, beste, forsok, tid, sist}
       svake: {},       // id -> antall feil i repetisjon/øving
       ko: [],          // innsendinger som ikke kom frem

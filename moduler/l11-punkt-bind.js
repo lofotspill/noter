@@ -1,6 +1,6 @@
-/* Leksjon 10 – Punktert note og bindebue */
+/* Leksjon 11 – Punktert note og bindebue */
 Leksjoner.registrer({
-  nr: 10, del: 2,
+  nr: 11, del: 2,
   tittel: 'Punktert note og bindebue',
   kort: 'To måter å gjøre en tone lengre',
   min: 10,

@@ -22,6 +22,7 @@ Leksjoner.registrer({
           type: 'info', tittel: 'Hva noter egentlig forteller deg',
           html:
             '<p>Noter er et skriftspråk for musikk. Hver note forteller deg to ting: <b>hvilken tone</b> du skal spille, og <b>hvor lenge</b>. I denne leksjonen ser vi bare på det første – og aller først bare på én side av det: hvor <span class="begrep">høy</span> eller <span class="begrep">lav</span> tonen er. Dette kalles <span class="begrep">tonehøyde</span>. Rytmen kommer i del 2.</p>' +
+            '<p>Du er kanskje vant til å lese <b>ventiltall</b> (1, 12, 13, 2 …). De sier hvilke ventiler du trykker, men ikke hvor høy tonen er eller hvor lenge den varer. Noter sier alt tre. I leksjon 5 kobler vi tallene du kan til notene.</p>' +
             '<p>Trykk på trinnene under og hør forskjellen. Trinnene til venstre klinger dypt og mørkt, de til høyre lyst. På barytonen endrer du tonehøyde med leppespenning og luft, og med ventilene: hver ventil gjør røret lengre, og tonen blir lavere.</p>' +
             '<div class="merk rosa"><b>Prøv på instrumentet:</b> ta gjerne frem barytonen og spill en lav tone og så en høy tone. Kjenn hva som skjer med leppene og luften.</div>',
           visuelle: [{ type: 'trapp', toner: [0, 1, 2, 3, 4, 5, 6, 7].map(function (p) { return Noter.posMidi(p, c.clef); }), lavhoy: true }]

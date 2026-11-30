@@ -1,6 +1,6 @@
-/* Leksjon 6 – Puls og slag */
+/* Leksjon 7 – Puls og slag */
 Leksjoner.registrer({
-  nr: 6, del: 2,
+  nr: 7, del: 2,
   tittel: 'Puls og slag',
   kort: 'Den jevne pulsen som all musikk hviler på – og hvordan du trykker i takt',
   min: 10,
@@ -67,7 +67,7 @@ Leksjoner.registrer({
           type: 'info', tittel: 'Tempo og slag',
           html:
             '<p>Hastigheten på pulsen kalles <span class="begrep">tempo</span>. Det regnes i <b>slag per minutt</b> (BPM). 60 betyr ett slag i sekundet. 120 er dobbelt så raskt.</p>' +
-            '<p>Slagene regnes ofte i grupper: «<b>1</b> 2 3 4, <b>1</b> 2 3 4». Det første slaget i hver gruppe er litt sterkere. Gruppene kalles <span class="begrep">takter</span> – mer om det i leksjon 9.</p>',
+            '<p>Slagene regnes ofte i grupper: «<b>1</b> 2 3 4, <b>1</b> 2 3 4». Det første slaget i hver gruppe er litt sterkere. Gruppene kalles <span class="begrep">takter</span> – mer om det i leksjon 10.</p>',
           visuelle: [{ type: 'klikkspor', spor: [{ tittel: 'Sakte (60)', bpm: 60, antall: 8, sterk: true }, { tittel: 'Moderat (90)', bpm: 90, antall: 8, sterk: true }, { tittel: 'Raskt (130)', bpm: 130, antall: 8, sterk: true }] }]
         },
         {

@@ -6,7 +6,7 @@ Dette er en ren statisk nettside – ingen byggesteg, ingen server, ingen avheng
 
 ## Status
 
-Del 1 (leksjon 1–5) er ferdig: tonehøyde, notelinjer og mellomrom, nøkkelen, notenavn, hjelpelinjer.
+Ferdig så langt: Del 1 (leksjon 1–6: tonehøyde, notelinjer, nøkkelen, notenavn, ventiltall → noter, hjelpelinjer) og Del 2 (leksjon 7–12: rytme).
 Del 2–5 (rytme, fortegn, ventilgrep, korpsspråk og melodilesing) står på oversikten som «kommer snart» og bygges på samme motor.
 
 ## Prøve lokalt
